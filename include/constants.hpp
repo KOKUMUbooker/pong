@@ -1,0 +1,12 @@
+#pragma once
+
+namespace Constants {
+    const int screenWidth = 800;
+    const int screenHeight = 600;
+    
+    const float ballRadius = 15.0f;
+    const float ballSpeed = 300.0f;
+
+    const float playerEdgeOffset = 5.0f;
+    const float playerWidth = 50.0f;
+}
