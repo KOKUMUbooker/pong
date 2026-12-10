@@ -1,0 +1,47 @@
+
+cmake_minimum_required(VERSION 3.16)
+
+project(pong
+    VERSION 1.0.0
+    DESCRIPTION "A simple Pong game built with C++ and Raylib"
+    LANGUAGES C CXX
+)
+
+# C++ Configuration
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Generate compile_commands.json
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+# Third-party dependencies
+add_subdirectory(thirdparty/raylib)
+
+# Our executable
+add_executable(${PROJECT_NAME}
+    src/main.cpp
+)
+
+# Include directories
+target_include_directories(${PROJECT_NAME} PRIVATE
+    ${PROJECT_SOURCE_DIR}/include
+    ${PROJECT_SOURCE_DIR}/thirdparty/raygui/src
+)
+
+# Link dependencies
+target_link_libraries(${PROJECT_NAME}
+    PRIVATE
+        raylib
+)
+
+# Platform-specific configuration
+if(APPLE)
+    target_link_libraries(${PROJECT_NAME}
+        PRIVATE
+            "-framework IOKit"
+            "-framework Cocoa"
+            "-framework OpenGL"
+            "-framework QuartzCore"
+    )
+endif()
