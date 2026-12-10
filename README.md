@@ -20,6 +20,14 @@ cmake --build build --config Release
 #### Misc : 
 The reason for using ninja is to allow creation of `compile_commands.json` in \build that allows for better IDE support in vs code when coupled with these extensions : CMake Tools, C/C++, Cmake
 
+#### Alternatively : (Using visual studio on windows - You'll likely need to have installed "Desktop development with c++" workload in visual studio)
+create `build/ ` folder and open terminal from it then run : 
+```
+cmake ..
+```
+
+Once done, open the file with the .sln or .slnx file and make pong the startup project and run it from there.
+
 ### Web
 
 Compiling for the web requires the [Emscripten SDK](https://emscripten.org/docs/getting_started/downloads.html):
