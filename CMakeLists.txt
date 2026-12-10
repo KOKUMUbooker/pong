@@ -18,14 +18,18 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # Third-party dependencies
 add_subdirectory(thirdparty/raylib)
 
+# define MY_SOURCES to be a list of all the source files for my project
+file(GLOB_RECURSE MY_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
+
 # Our executable
 add_executable(${PROJECT_NAME}
-    src/main.cpp
+    "${MY_SOURCES}"
 )
 
 # Include directories
 target_include_directories(${PROJECT_NAME} PRIVATE
     ${PROJECT_SOURCE_DIR}/include
+    ${PROJECT_SOURCE_DIR}/include/entities
     ${PROJECT_SOURCE_DIR}/thirdparty/raygui/src
 )
 
