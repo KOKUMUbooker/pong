@@ -1,13 +1,18 @@
 #pragma once
 
+#include "raylib.h"
 namespace Constants {
     const int screenWidth = 800;
     const int screenHeight = 600;
     
-    const float ballRadius = 15.0f;
-    const float ballSpeed = 300.0f;
-
     const float playerEdgeOffset = 5.0f;
     const float playerWidth = 50.0f;
     const float playerSpeed = 300.0f;
+
+    const float ballRadius = 15.0f;
+    const float ballSpeed = 300.0f;
+    const Vector2 defaultBallPos = {
+        playerEdgeOffset + playerWidth + ballRadius,
+        screenHeight / 2.0f
+    };
 }

@@ -5,11 +5,7 @@ namespace Entities
 {
     Ball::Ball() : ballRadius {Constants::ballRadius}
     {
-        Vector2 defaultPosition = {
-            Constants::screenWidth / 2.0f,
-            Constants::screenHeight / 2.0f
-        };
-        this->pos = defaultPosition;
+        this->pos = Constants::defaultBallPos;
     }
 
     Ball::Ball(float radius)
