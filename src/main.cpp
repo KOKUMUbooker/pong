@@ -11,8 +11,11 @@ int main()
     Entities::Player player2 {false};
     Entities::Ball ball {};
 
+    //Image gameIcon = LoadImage("/resources/logo.jpg"); // Doesn't work or I most likely don't know how to set this up
+
     // Initialize window
     InitWindow(Constants::screenWidth, Constants::screenHeight, "Pong");
+    //SetWindowIcon(gameIcon);
 
     SetTargetFPS(60);
 
