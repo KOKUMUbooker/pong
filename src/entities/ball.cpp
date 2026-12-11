@@ -52,23 +52,25 @@ namespace Entities
             Constants::screenWidth - ballRadius
         );
 
-        if (pos.x == 0)
+        bool hitPlayer1 = CheckCollisionCircleRec(this->GetPos(), this->ballRadius, player1.GetBounds());
+        if (hitPlayer1) std::cout << "++++++ Hit player 1 ++++++++\n" ;
+        
+        bool hitPlayer2 = CheckCollisionCircleRec(this->GetPos(), this->ballRadius, player2.GetBounds());
+        if (hitPlayer2) std::cout << "------ Hit player 2 -------\n" ;
+
+        if (hitPlayer2)
         {
             this->SetDirection(BallDirection::Right);
         }
-        else if (pos.x == (Constants::screenWidth - Constants::ballRadius))
+        else if (hitPlayer1)
         {
             this->SetDirection(BallDirection::Left);
         }
+        else if ( !(pos.x > player2.GetBallHitPointOnXAxis() && pos.x < player1.GetBallHitPointOnXAxis()) )
+        {
+            std::cout << "GAME OVER\n";
+        }
 
-        bool hitPlayer1 = CheckCollisionCircleRec(GetPos(), this->ballRadius, player1.GetBounds());
-        if (hitPlayer1) std::cout << "++++++ Hit player 1 ++++++++\n" ;
-        
-        bool hitPlayer2 = CheckCollisionCircleRec(GetPos(), this->ballRadius, player2.GetBounds());
-        if (hitPlayer2) std::cout << "------ Hit player 2 -------\n" ;
-
-        // Rectangle rec;
-        // bool CheckCollisionCircleRec(Vector2 center, float radius, Rectangle rec); // Check collision between circle and rectangle
         this->SetPos(pos);
     }
 

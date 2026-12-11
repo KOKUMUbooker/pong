@@ -17,5 +17,8 @@ namespace Entities
             void Reset();
             void HandleInput();
             Rectangle GetBounds();
+            // Gets the player's stating point of contact with the ball on x axis
+            // Is useful for calculating the area for where when the ball is present the game isn't over
+            float GetBallHitPointOnXAxis();
     };
 }

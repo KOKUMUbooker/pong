@@ -45,6 +45,17 @@ namespace Entities
         this->pos = GetDefaultPlayerPos();
     }
 
+    float Player::GetBallHitPointOnXAxis()
+    {
+        float point { Constants::playerEdgeOffset + Constants::playerWidth };
+        if (this->isMainPlayer)
+        {
+            point = Constants::screenWidth - (Constants::playerEdgeOffset + Constants::playerWidth);
+        }
+
+        return point;
+    }
+
     void Player::Draw()
     {
         Vector2 pos {this->GetPos()};
