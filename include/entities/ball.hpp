@@ -1,5 +1,6 @@
 #pragma once
 #include "entity.hpp"
+#include "player.hpp"
 
 namespace Entities 
 {
@@ -13,14 +14,14 @@ namespace Entities
     {
         private:
             float ballRadius;
-            void HandleMovement();
             BallDirection direction { BallDirection::Right };
-
+            
         public:
             Ball();
             Ball(float Radius);
             void Draw();
             void Reset();
+            void HandleBallMovement(Player& player1, Player& player2);
             void SetDirection(BallDirection dir);
             BallDirection GetDirection();
     };

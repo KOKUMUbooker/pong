@@ -16,5 +16,6 @@ namespace Entities
             void Draw();
             void Reset();
             void HandleInput();
+            Rectangle GetBounds();
     };
 }

@@ -2,6 +2,7 @@
 #include "constants.hpp"
 #include "raylib.h"
 #include "raymath.h"
+#include <iostream>
 
 namespace Entities 
 {
@@ -31,7 +32,7 @@ namespace Entities
         return this->direction;
     }
 
-    void Ball::HandleMovement()
+    void Ball::HandleBallMovement(Player& player1, Player& player2)
     {
         float deltaTime = GetFrameTime();
         Vector2 pos {this->GetPos()};
@@ -60,6 +61,12 @@ namespace Entities
             this->SetDirection(BallDirection::Left);
         }
 
+        bool hitPlayer1 = CheckCollisionCircleRec(GetPos(), this->ballRadius, player1.GetBounds());
+        if (hitPlayer1) std::cout << "++++++ Hit player 1 ++++++++\n" ;
+        
+        bool hitPlayer2 = CheckCollisionCircleRec(GetPos(), this->ballRadius, player2.GetBounds());
+        if (hitPlayer2) std::cout << "------ Hit player 2 -------\n" ;
+
         // Rectangle rec;
         // bool CheckCollisionCircleRec(Vector2 center, float radius, Rectangle rec); // Check collision between circle and rectangle
         this->SetPos(pos);
@@ -67,7 +74,6 @@ namespace Entities
 
     void Ball::Draw()
     {
-        HandleMovement();
         DrawCircleV(this->GetPos(), this->ballRadius, MAROON);
     }
 }

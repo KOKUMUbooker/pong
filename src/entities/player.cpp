@@ -28,6 +28,18 @@ namespace Entities
         this->pos = GetDefaultPlayerPos();
     }
 
+    Rectangle Player::GetBounds()
+    {
+         Vector2 pos = GetPos();
+
+        return {
+            pos.x,
+            pos.y,
+            Constants::playerWidth,
+            Constants::playerHeight
+        };
+    }
+
     void Player::Reset()
     {
         this->pos = GetDefaultPlayerPos();

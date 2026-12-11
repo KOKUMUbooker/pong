@@ -26,11 +26,13 @@ int main()
         BeginDrawing();
 
             ClearBackground(RAYWHITE);
-            ball.Draw();
 
             player1.Draw();
             player1.HandleInput();
             player2.Draw();
+
+            ball.HandleBallMovement(player1, player2);
+            ball.Draw();
 
         EndDrawing();
     }
