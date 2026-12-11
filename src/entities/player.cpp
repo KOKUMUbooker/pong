@@ -5,10 +5,8 @@
 
 namespace Entities 
 {
-    Player::Player (bool isMainPlayer)
+    Vector2 Player::GetDefaultPlayerPos()
     {
-        this->isMainPlayer = isMainPlayer;
-
         Vector2 pos {};
         pos.y = Constants::screenHeight / 3.0f;
 
@@ -21,7 +19,18 @@ namespace Entities
             pos.x = Constants::playerEdgeOffset;
         }
 
-        this->pos = pos;
+        return pos;
+    }
+
+    Player::Player (bool isMainPlayer)
+    {
+        this->isMainPlayer = isMainPlayer;
+        this->pos = GetDefaultPlayerPos();
+    }
+
+    void Player::Reset()
+    {
+        this->pos = GetDefaultPlayerPos();
     }
 
     void Player::Draw()
