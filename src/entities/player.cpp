@@ -1,6 +1,7 @@
 #include "player.hpp"
 #include "constants.hpp"
 #include "raylib.h"
+#include "raymath.h"
 
 namespace Entities 
 {
@@ -34,5 +35,30 @@ namespace Entities
         { 
             DrawRectangle(pos.x, pos.y, Constants::playerWidth, Constants::screenHeight / 3, BLACK);
         }
+    }
+
+    void Player::HandleInput()
+    {
+        if (!this->isMainPlayer)
+            return;
+
+        float deltaTime = GetFrameTime();
+        Vector2 pos = this->GetPos();
+
+        const float playerHeight = Constants::screenHeight / 3.0f;
+
+        if (IsKeyDown(KEY_UP))
+            pos.y -= Constants::playerSpeed * deltaTime;
+
+        if (IsKeyDown(KEY_DOWN))
+            pos.y += Constants::playerSpeed * deltaTime;
+
+        pos.y = Clamp(
+            pos.y,
+            0.0f,
+            Constants::screenHeight - playerHeight
+        );
+
+        this->SetPos(pos);
     }
 }

@@ -12,5 +12,6 @@ namespace Entities
             Player();
             Player(bool isMainPlayer);
             void Draw();
+            void HandleInput();
     };
 }

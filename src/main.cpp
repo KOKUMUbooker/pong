@@ -19,8 +19,6 @@ int main()
     // Game loop
     while (!WindowShouldClose())
     {
-        //float deltaTime = GetFrameTime();
-
         // Render
         BeginDrawing();
 
@@ -28,6 +26,7 @@ int main()
             ball.Draw();
 
             player1.Draw();
+            player1.HandleInput();
             player2.Draw();
 
         EndDrawing();
