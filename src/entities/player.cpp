@@ -29,11 +29,11 @@ namespace Entities
         Vector2 pos {this->GetPos()};
         if (isMainPlayer) 
         { 
-            DrawRectangle(pos.x, pos.y, Constants::playerWidth, Constants::screenHeight / 3, DARKGREEN);
+            DrawRectangle(pos.x, pos.y, Constants::playerWidth, Constants::playerHeight, DARKGREEN);
         }
         else 
         { 
-            DrawRectangle(pos.x, pos.y, Constants::playerWidth, Constants::screenHeight / 3, BLACK);
+            DrawRectangle(pos.x, pos.y, Constants::playerWidth, Constants::playerHeight, BLACK);
         }
     }
 
