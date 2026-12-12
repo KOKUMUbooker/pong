@@ -2,13 +2,14 @@
 #include "constants.hpp"
 #include "raylib.h"
 #include "raymath.h"
+#include <iostream>
 
 namespace Entities 
 {
     Vector2 Player::GetDefaultPlayerPos()
     {
         Vector2 pos {};
-        pos.y = Constants::screenHeight / 3.0f;
+        pos.y = Constants::playerYStartPoint;
 
         if (this->isMainPlayer)
         {
@@ -27,6 +28,11 @@ namespace Entities
         this->isMainPlayer = isMainPlayer;
         this->pos = GetDefaultPlayerPos();
     }
+
+    float Player::GetPaddleCenterY()
+    {
+        return this->pos.y + (Constants::playerHeight/2.0f);
+    } 
 
     Rectangle Player::GetBounds()
     {
@@ -62,6 +68,7 @@ namespace Entities
         Rectangle rec {pos.x, pos.y, Constants::playerWidth, Constants::playerHeight};
         if (isMainPlayer) 
         { 
+            std::cout << TextFormat("###### player 1  x = %.1f , y %.1f, mid : %.1f  ######\n",this->pos.x, this->pos.y, GetPaddleCenterY());
             DrawRectangleRounded(rec, 0.5f, 8, DARKGREEN);
         }
         else 
@@ -84,6 +91,32 @@ namespace Entities
             pos.y -= Constants::playerSpeed * deltaTime;
 
         if (IsKeyDown(KEY_DOWN))
+            pos.y += Constants::playerSpeed * deltaTime;
+
+        pos.y = Clamp(
+            pos.y,
+            0.0f,
+            Constants::screenHeight - playerHeight
+        );
+
+        this->SetPos(pos);
+    }
+
+    // TODO: Remember TO REMOVE THIS
+    void Player::TempPlayer2HandleInput() 
+    {
+        if (this->isMainPlayer)
+            return;
+
+        float deltaTime = GetFrameTime();
+        Vector2 pos = this->GetPos();
+
+        const float playerHeight = Constants::screenHeight / 3.0f;
+
+        if (IsKeyDown(KEY_W))
+            pos.y -= Constants::playerSpeed * deltaTime;
+
+        if (IsKeyDown(KEY_S))
             pos.y += Constants::playerSpeed * deltaTime;
 
         pos.y = Clamp(

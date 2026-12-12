@@ -53,10 +53,10 @@ namespace Entities
         );
 
         bool hitPlayer1 = CheckCollisionCircleRec(this->GetPos(), this->ballRadius, player1.GetBounds());
-        if (hitPlayer1) std::cout << "++++++ Hit player 1 ++++++++\n" ;
+        if (hitPlayer1) std::cout << TextFormat("++++++ Hit player 1 ++++++++ x = %.1f , y %.1f\n",player1.GetPos().x, player1.GetPos().y) ;
         
         bool hitPlayer2 = CheckCollisionCircleRec(this->GetPos(), this->ballRadius, player2.GetBounds());
-        if (hitPlayer2) std::cout << "------ Hit player 2 -------\n" ;
+        if (hitPlayer2)  std::cout << TextFormat("++++++ Hit player 2 ++++++++ x = %.1f , y %.1f\n",player2.GetPos().x, player2.GetPos().y) ;
 
         // TODO: Will change later
         // For now we'll still move the ball across the x axis

@@ -30,6 +30,7 @@ int main()
             player1.Draw();
             player1.HandleInput();
             player2.Draw();
+            player2.TempPlayer2HandleInput(); // TODO: Remember to remove this as this will have its own AI
 
             ball.HandleBallMovement(player1, player2);
             ball.Draw();
