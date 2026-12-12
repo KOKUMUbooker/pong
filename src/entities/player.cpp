@@ -29,7 +29,7 @@ namespace Entities
         this->pos = GetDefaultPlayerPos();
     }
 
-    float Player::GetPaddleCenterY()
+    float Player::GetPlayerCenterY()
     {
         return this->pos.y + (Constants::playerHeight/2.0f);
     } 
@@ -62,13 +62,26 @@ namespace Entities
         return point;
     }
 
+    // collisionOffset = (BallY - PlayerCenter) / (PlayerHeight / 2)
+    PlayerHitPoint Player::GetPlayerHitPoint(Vector2& ballPos, float playerCenter)
+    {
+        float collisionOffset = (ballPos.y - playerCenter) / (Constants::playerHeight / 2);
+        PlayerHitPoint hitPoint {PlayerHitPoint::Center};
+        if (collisionOffset < 0) 
+            hitPoint = PlayerHitPoint::Top;
+        else if (collisionOffset > 0)
+            hitPoint = PlayerHitPoint::Bottom;
+
+        return hitPoint;
+    }
+
     void Player::Draw()
     {
         Vector2 pos {this->GetPos()};
         Rectangle rec {pos.x, pos.y, Constants::playerWidth, Constants::playerHeight};
         if (isMainPlayer) 
         { 
-            std::cout << TextFormat("###### player 1  x = %.1f , y %.1f, mid : %.1f  ######\n",this->pos.x, this->pos.y, GetPaddleCenterY());
+           // std::cout << TextFormat("###### player 1  x = %.1f , y %.1f, mid : %.1f  ######\n",this->pos.x, this->pos.y, GetPlayerCenterY());
             DrawRectangleRounded(rec, 0.5f, 8, DARKGREEN);
         }
         else 

@@ -4,13 +4,20 @@
 
 namespace Entities 
 {
+    enum PlayerHitPoint
+    {
+        Top = -1,
+        Center = 0,
+        Bottom = 1
+    };
+
     class Player: public Entity
     {
         private:
             bool isMainPlayer {false};
             Vector2 GetDefaultPlayerPos();
-
-        public:
+            
+            public:
             Player();
             Player(bool isMainPlayer);
             void Draw();
@@ -18,7 +25,8 @@ namespace Entities
             void HandleInput();
             void TempPlayer2HandleInput();
             Rectangle GetBounds();
-            float GetPaddleCenterY();
+            float GetPlayerCenterY();
+            PlayerHitPoint GetPlayerHitPoint(Vector2& ballPos, float playerCenterY);
             // Gets the player's stating point of contact with the ball on x axis
             // Is useful for calculating the area for where when the ball is present the game isn't over
             float GetBallHitPointOnXAxis();

@@ -2,6 +2,7 @@
 #include "constants.hpp"
 #include "raylib.h"
 #include "raymath.h"
+#include "utils.hpp"
 #include <iostream>
 
 namespace Entities 
@@ -52,11 +53,12 @@ namespace Entities
             Constants::screenHeight - ballRadius
         );
 
+        //======================= Collision checks  =================================
         bool hitPlayer1 = CheckCollisionCircleRec(this->GetPos(), this->ballRadius, player1.GetBounds());
-        if (hitPlayer1) std::cout << TextFormat("++++++ Hit player 1 ++++++++ x = %.1f , y %.1f\n",player1.GetPos().x, player1.GetPos().y) ;
+        // if (hitPlayer1) std::cout << TextFormat("++++++ Hit player 1 ++++++++ x = %.1f , y %.1f\n",player1.GetPos().x, player1.GetPos().y) ;
         
         bool hitPlayer2 = CheckCollisionCircleRec(this->GetPos(), this->ballRadius, player2.GetBounds());
-        if (hitPlayer2)  std::cout << TextFormat("++++++ Hit player 2 ++++++++ x = %.1f , y %.1f\n",player2.GetPos().x, player2.GetPos().y) ;
+       // if (hitPlayer2)  std::cout << TextFormat("++++++ Hit player 2 ++++++++ x = %.1f , y %.1f\n",player2.GetPos().x, player2.GetPos().y) ;
 
         // TODO: Will change later
         // For now we'll still move the ball across the x axis
@@ -65,12 +67,14 @@ namespace Entities
             Vector2 velocity {this->GetVelocity()};
             if (velocity.x < 0.0f) velocity.x = velocity.x * -1.0f;
             this->SetVelocity(velocity);
+            // Utils::PrintPlayerHitpoint(player2.GetPlayerHitPoint(this->pos, player2.GetPlayerCenterY()));
         }
         else if (hitPlayer1)
         {
-             Vector2 velocity {this->GetVelocity()};
+            Vector2 velocity {this->GetVelocity()};
             if (velocity.x > 0.0f) velocity.x = velocity.x * -1.0f;
             this->SetVelocity(velocity);
+            Utils::PrintPlayerHitpoint(player1.GetPlayerHitPoint(this->pos, player1.GetPlayerCenterY()));
         }
         else if ( !(pos.x > player2.GetBallHitPointOnXAxis() && pos.x < player1.GetBallHitPointOnXAxis()) )
         {
