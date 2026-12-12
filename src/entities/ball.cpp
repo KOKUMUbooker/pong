@@ -33,28 +33,30 @@ namespace Entities
         return this->ballVelocity;
     }
 
-    void Ball::HandleBallMovement(Player& player1, Player& player2)
+    Vector2 Ball::GetNextPosition(Vector2& ballPos)
     {
         float deltaTime = GetFrameTime();
-        Vector2 pos {this->GetPos()};
-        
-        // position = curPos * velocity * deltat_time
-        pos = Vector2Add(this->pos, Vector2Scale(this->ballVelocity, deltaTime));
+        // position = curPos * velocity * delta_time
+        ballPos = Vector2Add(ballPos, Vector2Scale(this->ballVelocity, deltaTime));
 
-        pos.x = Clamp(
-            pos.x,
+        ballPos.x = Clamp(
+            ballPos.x,
             0.0f,
             Constants::screenWidth - ballRadius
         );
 
-        pos.y = Clamp(
-            pos.y,
+        ballPos.y = Clamp(
+            ballPos.y,
             0.0f,
             Constants::screenHeight - ballRadius
         );
 
-        //======================= Collision checks  =================================
-        bool hitPlayer1 = CheckCollisionCircleRec(this->GetPos(), this->ballRadius, player1.GetBounds());
+        return ballPos;
+    }
+
+    Vector2 Ball::HandleCollision(Vector2& ballPos, Player& player1, Player& player2)
+    {
+       bool hitPlayer1 = CheckCollisionCircleRec(this->GetPos(), this->ballRadius, player1.GetBounds());
         // if (hitPlayer1) std::cout << TextFormat("++++++ Hit player 1 ++++++++ x = %.1f , y %.1f\n",player1.GetPos().x, player1.GetPos().y) ;
         
         bool hitPlayer2 = CheckCollisionCircleRec(this->GetPos(), this->ballRadius, player2.GetBounds());
@@ -75,8 +77,20 @@ namespace Entities
             if (velocity.x > 0.0f) velocity.x = velocity.x * -1.0f;
             this->SetVelocity(velocity);
             Utils::PrintPlayerHitpoint(player1.GetPlayerHitPoint(this->pos, player1.GetPlayerCenterY()));
-        }
-        else if ( !(pos.x > player2.GetBallHitPointOnXAxis() && pos.x < player1.GetBallHitPointOnXAxis()) )
+        } 
+
+        return ballPos;
+    }
+
+    void Ball::HandleBallMovement(Player& player1, Player& player2)
+    {
+        Vector2 pos {this->GetPos()};
+        
+        pos = GetNextPosition(pos);
+        pos = HandleCollision(pos, player1, player2);
+
+        // Win condition
+        if ( !(pos.x > player2.GetBallHitPointOnXAxis() && pos.x < player1.GetBallHitPointOnXAxis()) )
         {
             std::cout << "GAME OVER\n";
         }
