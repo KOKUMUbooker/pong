@@ -11,6 +11,12 @@ namespace Entities
         Bottom = 1
     };
 
+    struct HitPointData
+    {
+        float Offset {0.0f};
+        PlayerHitPoint hitpoint;
+    };
+
     class Player: public Entity
     {
         private:
@@ -26,7 +32,7 @@ namespace Entities
             void TempPlayer2HandleInput();
             Rectangle GetBounds();
             float GetPlayerCenterY();
-            PlayerHitPoint GetPlayerHitPoint(Vector2& ballPos, float playerCenterY);
+            HitPointData GetPlayerHitPoint(Vector2& ballPos, float playerCenterY);
             // Gets the player's stating point of contact with the ball on x axis
             // Is useful for calculating the area for where when the ball is present the game isn't over
             float GetBallHitPointOnXAxis();

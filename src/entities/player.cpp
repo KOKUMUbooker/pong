@@ -2,7 +2,6 @@
 #include "constants.hpp"
 #include "raylib.h"
 #include "raymath.h"
-#include <iostream>
 
 namespace Entities 
 {
@@ -63,7 +62,7 @@ namespace Entities
     }
 
     // collisionOffset = (BallY - PlayerCenter) / (PlayerHeight / 2)
-    PlayerHitPoint Player::GetPlayerHitPoint(Vector2& ballPos, float playerCenter)
+    HitPointData Player::GetPlayerHitPoint(Vector2& ballPos, float playerCenter)
     {
         float collisionOffset = (ballPos.y - playerCenter) / (Constants::playerHeight / 2);
         PlayerHitPoint hitPoint {PlayerHitPoint::Center};
@@ -72,7 +71,7 @@ namespace Entities
         else if (collisionOffset > 0)
             hitPoint = PlayerHitPoint::Bottom;
 
-        return hitPoint;
+        return {collisionOffset, hitPoint};
     }
 
     void Player::Draw()

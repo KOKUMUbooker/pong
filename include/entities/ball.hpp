@@ -19,7 +19,7 @@ namespace Entities
             Ball(float Radius);
             void Draw();
             void Reset();
-            void HandleBallMovement(Player& player1, Player& player2);
+            void HandleMotion(Player& player1, Player& player2);
             void SetVelocity(Vector2 dir);
             Vector2 GetVelocity();
     };

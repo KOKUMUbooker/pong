@@ -1,5 +1,6 @@
 #include "ball.hpp"
 #include "constants.hpp"
+#include "player.hpp"
 #include "raylib.h"
 #include "raymath.h"
 #include "utils.hpp"
@@ -76,13 +77,15 @@ namespace Entities
             Vector2 velocity {this->GetVelocity()};
             if (velocity.x > 0.0f) velocity.x = velocity.x * -1.0f;
             this->SetVelocity(velocity);
-            Utils::PrintPlayerHitpoint(player1.GetPlayerHitPoint(this->pos, player1.GetPlayerCenterY()));
+            HitPointData hitData = player1.GetPlayerHitPoint(this->pos, player1.GetPlayerCenterY());
+            Utils::PrintPlayerHitpoint(hitData.hitpoint);
+            std::cout << "hit offset : " << hitData.Offset << "\n";
         } 
 
         return ballPos;
     }
 
-    void Ball::HandleBallMovement(Player& player1, Player& player2)
+    void Ball::HandleMotion(Player& player1, Player& player2)
     {
         Vector2 pos {this->GetPos()};
         
