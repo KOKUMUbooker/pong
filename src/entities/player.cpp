@@ -59,13 +59,14 @@ namespace Entities
     void Player::Draw()
     {
         Vector2 pos {this->GetPos()};
+        Rectangle rec {pos.x, pos.y, Constants::playerWidth, Constants::playerHeight};
         if (isMainPlayer) 
         { 
-            DrawRectangle(pos.x, pos.y, Constants::playerWidth, Constants::playerHeight, DARKGREEN);
+            DrawRectangleRounded(rec, 0.5f, 8, DARKGREEN);
         }
         else 
         { 
-            DrawRectangle(pos.x, pos.y, Constants::playerWidth, Constants::playerHeight, BLACK);
+            DrawRectangleRounded(rec, 0.5f, 8, BLACK);
         }
     }
 
