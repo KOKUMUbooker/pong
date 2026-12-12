@@ -18,18 +18,18 @@ namespace Entities
 
     void Ball::Reset()
     {
-        this->direction = BallDirection::Right;
+        this->ballVelocity = Constants::defaultVectorVelocity;
         this->pos = Constants::defaultBallPos;
     }
 
-    void Ball::SetDirection(BallDirection direction)
+    void Ball::SetVelocity(Vector2 velocity)
     {
-        this->direction = direction;
+        this->ballVelocity = velocity;
     }
 
-    BallDirection Ball::GetDirection()
+    Vector2 Ball::GetVelocity()
     {
-        return this->direction;
+        return this->ballVelocity;
     }
 
     void Ball::HandleBallMovement(Player& player1, Player& player2)
@@ -37,19 +37,19 @@ namespace Entities
         float deltaTime = GetFrameTime();
         Vector2 pos {this->GetPos()};
         
-        if (this->direction == BallDirection::Right)
-        {
-            pos.x += Constants::ballSpeed * deltaTime;
-        }
-        else 
-        {
-            pos.x -= Constants::ballSpeed * deltaTime;
-        }
+        // position = curPos * velocity * deltat_time
+        pos = Vector2Add(this->pos, Vector2Scale(this->ballVelocity, deltaTime));
 
         pos.x = Clamp(
             pos.x,
             0.0f,
             Constants::screenWidth - ballRadius
+        );
+
+        pos.y = Clamp(
+            pos.y,
+            0.0f,
+            Constants::screenHeight - ballRadius
         );
 
         bool hitPlayer1 = CheckCollisionCircleRec(this->GetPos(), this->ballRadius, player1.GetBounds());
@@ -58,13 +58,19 @@ namespace Entities
         bool hitPlayer2 = CheckCollisionCircleRec(this->GetPos(), this->ballRadius, player2.GetBounds());
         if (hitPlayer2) std::cout << "------ Hit player 2 -------\n" ;
 
+        // TODO: Will change later
+        // For now we'll still move the ball across the x axis
         if (hitPlayer2)
         {
-            this->SetDirection(BallDirection::Right);
+            Vector2 velocity {this->GetVelocity()};
+            if (velocity.x < 0.0f) velocity.x = velocity.x * -1.0f;
+            this->SetVelocity(velocity);
         }
         else if (hitPlayer1)
         {
-            this->SetDirection(BallDirection::Left);
+             Vector2 velocity {this->GetVelocity()};
+            if (velocity.x > 0.0f) velocity.x = velocity.x * -1.0f;
+            this->SetVelocity(velocity);
         }
         else if ( !(pos.x > player2.GetBallHitPointOnXAxis() && pos.x < player1.GetBallHitPointOnXAxis()) )
         {

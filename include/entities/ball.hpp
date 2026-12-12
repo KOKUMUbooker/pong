@@ -1,20 +1,16 @@
 #pragma once
+#include "constants.hpp"
 #include "entity.hpp"
 #include "player.hpp"
+#include "raylib.h"
 
 namespace Entities 
 {
-    enum BallDirection
-    {
-        Left = 1,
-        Right = 2
-    };
-
     class Ball : public Entity
     {
         private:
             float ballRadius;
-            BallDirection direction { BallDirection::Right };
+            Vector2 ballVelocity {Constants::defaultVectorVelocity}; // Initial velocity is on a straight line
             
         public:
             Ball();
@@ -22,7 +18,7 @@ namespace Entities
             void Draw();
             void Reset();
             void HandleBallMovement(Player& player1, Player& player2);
-            void SetDirection(BallDirection dir);
-            BallDirection GetDirection();
+            void SetVelocity(Vector2 dir);
+            Vector2 GetVelocity();
     };
 }
