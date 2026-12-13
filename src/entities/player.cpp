@@ -50,6 +50,11 @@ namespace Entities
         this->pos = GetDefaultPlayerPos();
     }
 
+    bool Player::GetIsMainPlayer()
+    {
+        return this->isMainPlayer;
+    }
+
     float Player::GetBallHitPointOnXAxis()
     {
         float point { Constants::playerEdgeOffset + Constants::playerWidth };

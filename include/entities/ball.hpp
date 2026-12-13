@@ -13,6 +13,7 @@ namespace Entities
             Vector2 ballVelocity {Constants::defaultVectorVelocity}; // Initial velocity is on a straight line
             Vector2 GetNextPosition(Vector2& ballPos); 
             Vector2 HandleCollision(Vector2& ballPos, Player& player1, Player& player2); 
+            Vector2 GetBallVelocityOnPlayerHit(Player player1, bool isMainPlayer);
             
         public:
             Ball();

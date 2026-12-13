@@ -13,6 +13,7 @@ namespace Constants {
 
     const float ballRadius = 15.0f;
     const float ballSpeed = 300.0f;
+    const float maxBounceAngle = 60.0f;
     const Vector2 defaultVectorVelocity = {ballSpeed, 0};
     const Vector2 defaultBallPos = {
         playerEdgeOffset + playerWidth + ballRadius,

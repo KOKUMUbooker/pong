@@ -3,7 +3,7 @@
 #include "player.hpp"
 #include "raylib.h"
 #include "raymath.h"
-#include "utils.hpp"
+//#include "utils.hpp"
 #include <iostream>
 
 namespace Entities 
@@ -55,31 +55,48 @@ namespace Entities
         return ballPos;
     }
 
+    Vector2 Ball::GetBallVelocityOnPlayerHit(Player player, bool isMainPlayer)
+    {
+        HitPointData hitData = player.GetPlayerHitPoint(this->pos, player.GetPlayerCenterY());
+        // Utils::PrintPlayerHitpoint(hitData.hitpoint);
+        float angle = hitData.Offset * Constants::maxBounceAngle;
+
+        float radians = angle * DEG2RAD;
+        float speed = Constants::ballSpeed;
+
+        Vector2 velocity {};
+        if (isMainPlayer)
+        {
+            velocity = {
+                -speed * cosf(radians),
+                speed * sinf(radians)
+            };
+        }
+        else 
+        {
+            velocity = {
+                speed * cosf(radians),
+                speed * sinf(radians)
+            };
+        }
+
+        return velocity;
+    }
+
     Vector2 Ball::HandleCollision(Vector2& ballPos, Player& player1, Player& player2)
     {
-       bool hitPlayer1 = CheckCollisionCircleRec(this->GetPos(), this->ballRadius, player1.GetBounds());
-        // if (hitPlayer1) std::cout << TextFormat("++++++ Hit player 1 ++++++++ x = %.1f , y %.1f\n",player1.GetPos().x, player1.GetPos().y) ;
-        
-        bool hitPlayer2 = CheckCollisionCircleRec(this->GetPos(), this->ballRadius, player2.GetBounds());
-       // if (hitPlayer2)  std::cout << TextFormat("++++++ Hit player 2 ++++++++ x = %.1f , y %.1f\n",player2.GetPos().x, player2.GetPos().y) ;
+        bool hitPlayer1 = CheckCollisionCircleRec(ballPos, this->ballRadius, player1.GetBounds());        
+        bool hitPlayer2 = CheckCollisionCircleRec(ballPos, this->ballRadius, player2.GetBounds());
 
-        // TODO: Will change later
-        // For now we'll still move the ball across the x axis
         if (hitPlayer2)
         {
-            Vector2 velocity {this->GetVelocity()};
-            if (velocity.x < 0.0f) velocity.x = velocity.x * -1.0f;
+            Vector2 velocity {GetBallVelocityOnPlayerHit(player2, player2.GetIsMainPlayer())};
             this->SetVelocity(velocity);
-            // Utils::PrintPlayerHitpoint(player2.GetPlayerHitPoint(this->pos, player2.GetPlayerCenterY()));
         }
         else if (hitPlayer1)
         {
-            Vector2 velocity {this->GetVelocity()};
-            if (velocity.x > 0.0f) velocity.x = velocity.x * -1.0f;
+            Vector2 velocity {GetBallVelocityOnPlayerHit(player1, player1.GetIsMainPlayer())};
             this->SetVelocity(velocity);
-            HitPointData hitData = player1.GetPlayerHitPoint(this->pos, player1.GetPlayerCenterY());
-            Utils::PrintPlayerHitpoint(hitData.hitpoint);
-            std::cout << "hit offset : " << hitData.Offset << "\n";
         } 
 
         return ballPos;
