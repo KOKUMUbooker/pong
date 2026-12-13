@@ -97,7 +97,21 @@ namespace Entities
         {
             Vector2 velocity {GetBallVelocityOnPlayerHit(player1, player1.GetIsMainPlayer())};
             this->SetVelocity(velocity);
-        } 
+        }
+        else if (ballPos.y == 0) // Top wall collision
+        {
+            Vector2 velocity { this->GetVelocity() };
+            if (velocity.y < 0)
+                velocity.y = velocity.y * -1;
+            this->SetVelocity(velocity);
+        }
+        else if (ballPos.y == (Constants::screenHeight - ballRadius))  // Bottom wall collision
+        {
+            Vector2 velocity { this->GetVelocity() };
+            if (velocity.y > 0)
+                velocity.y = velocity.y * -1;
+            this->SetVelocity(velocity);
+        }
 
         return ballPos;
     }
