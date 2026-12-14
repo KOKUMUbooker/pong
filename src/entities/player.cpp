@@ -117,6 +117,7 @@ namespace Entities
         this->SetPos(pos);
     }
 
+    // NOTE: in raylib the lower you go the higher y-axis increases
     void Player::HandleAI(Vector2 ballPos)
     {
         if (this->isMainPlayer)
@@ -126,17 +127,17 @@ namespace Entities
         Vector2 pos = this->GetPos();
 
         float playerCenterY {this->GetPlayerCenterY()};
+        float difference {playerCenterY - ballPos.y};
         float deadZone = 10.0f;
 
-        if (ballPos.y > playerCenterY)
+        // If ball is lower that player, the difference is negative hence comparison against -deadzone
+        if (difference < -deadZone)
         {
-            pos.y += Constants::playerSpeed * deltaTime;
-            // std::cout << "Ball lower than player\n";
+            pos.y += Constants::playerSpeed * deltaTime; // Move player down
         }
-        else if (ballPos.y < playerCenterY)
+        else if (difference > deadZone)
         {
-            pos.y -= Constants::playerSpeed * deltaTime;
-            // std::cout << "Ball higher than player\n";
+            pos.y -= Constants::playerSpeed * deltaTime; // Move the player up
         }
 
         pos.y = Clamp(
