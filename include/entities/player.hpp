@@ -29,6 +29,7 @@ namespace Entities
             void Draw();
             void Reset();
             void HandleInput();
+            void HandleAI(Vector2 ballPos);
             void TempPlayer2HandleInput();
             Rectangle GetBounds();
             float GetPlayerCenterY();

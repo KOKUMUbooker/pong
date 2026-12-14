@@ -102,8 +102,6 @@ namespace Entities
         float deltaTime = GetFrameTime();
         Vector2 pos = this->GetPos();
 
-        const float playerHeight = Constants::screenHeight / 3.0f;
-
         if (IsKeyDown(KEY_UP))
             pos.y -= Constants::playerSpeed * deltaTime;
 
@@ -113,7 +111,38 @@ namespace Entities
         pos.y = Clamp(
             pos.y,
             0.0f,
-            Constants::screenHeight - playerHeight
+            Constants::screenHeight - Constants::playerHeight
+        );
+
+        this->SetPos(pos);
+    }
+
+    void Player::HandleAI(Vector2 ballPos)
+    {
+        if (this->isMainPlayer)
+            return;
+
+        float deltaTime = GetFrameTime();
+        Vector2 pos = this->GetPos();
+
+        float playerCenterY {this->GetPlayerCenterY()};
+        float deadZone = 10.0f;
+
+        if (ballPos.y > playerCenterY)
+        {
+            pos.y += Constants::playerSpeed * deltaTime;
+            // std::cout << "Ball lower than player\n";
+        }
+        else if (ballPos.y < playerCenterY)
+        {
+            pos.y -= Constants::playerSpeed * deltaTime;
+            // std::cout << "Ball higher than player\n";
+        }
+
+        pos.y = Clamp(
+            pos.y,
+            0.0f,
+            Constants::screenHeight - Constants::playerHeight
         );
 
         this->SetPos(pos);
