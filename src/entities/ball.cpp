@@ -45,13 +45,13 @@ namespace Entities
         ballPos.x = Clamp(
             ballPos.x,
             0.0f,
-            Constants::screenWidth - ballRadius
+            Constants::GameScreenWidth - ballRadius
         );
 
         ballPos.y = Clamp(
             ballPos.y,
             0.0f,
-            Constants::screenHeight - ballRadius
+            Constants::GameScreenHeight - ballRadius
         );
 
         return ballPos;
@@ -107,7 +107,7 @@ namespace Entities
                 velocity.y = velocity.y * -1;
             this->SetVelocity(velocity);
         }
-        else if (ballPos.y == (Constants::screenHeight - ballRadius))  // Bottom wall collision
+        else if (ballPos.y == (Constants::GameScreenHeight - ballRadius))  // Bottom wall collision
         {
             Vector2 velocity { this->GetVelocity() };
             if (velocity.y > 0)

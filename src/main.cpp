@@ -28,6 +28,8 @@ int main()
 
             ClearBackground(RAYWHITE);
 
+            Utils::DrawGameScreenDivider();
+
             player1.Draw();
             player1.HandleInput();
             player2.Draw();
@@ -43,6 +45,15 @@ int main()
                 player2.Reset();
                 ball.Reset();
             }
+
+            DrawText("PLAYER 1",
+                Constants::screenWidth - 156, 
+                Constants::GameScreenHeight + 10, 
+                32, DARKGREEN);
+            DrawText("PLAYER 2",
+                0 + Constants::playerEdgeOffset, 
+                Constants::GameScreenHeight + 10, 
+                32, BLACK);
 
         EndDrawing();
     }

@@ -12,7 +12,7 @@ namespace Entities
 
         if (this->isMainPlayer)
         {
-            pos.x = Constants::screenWidth - (Constants::playerWidth + Constants::playerEdgeOffset);
+            pos.x = Constants::GameScreenWidth - (Constants::playerWidth + Constants::playerEdgeOffset);
         }
         else 
         {
@@ -60,7 +60,7 @@ namespace Entities
         float point { Constants::playerEdgeOffset + Constants::playerWidth };
         if (this->isMainPlayer)
         {
-            point = Constants::screenWidth - (Constants::playerEdgeOffset + Constants::playerWidth);
+            point = Constants::GameScreenWidth - (Constants::playerEdgeOffset + Constants::playerWidth);
         }
 
         return point;
@@ -111,7 +111,7 @@ namespace Entities
         pos.y = Clamp(
             pos.y,
             0.0f,
-            Constants::screenHeight - Constants::playerHeight
+            Constants::GameScreenHeight - Constants::playerHeight
         );
 
         this->SetPos(pos);
@@ -143,7 +143,7 @@ namespace Entities
         pos.y = Clamp(
             pos.y,
             0.0f,
-            Constants::screenHeight - Constants::playerHeight
+            Constants::GameScreenHeight - Constants::playerHeight
         );
 
         this->SetPos(pos);
@@ -158,7 +158,7 @@ namespace Entities
         float deltaTime = GetFrameTime();
         Vector2 pos = this->GetPos();
 
-        const float playerHeight = Constants::screenHeight / 3.0f;
+        const float playerHeight = Constants::GameScreenHeight / 3.0f;
 
         if (IsKeyDown(KEY_W))
             pos.y -= Constants::playerSpeed * deltaTime;
@@ -169,7 +169,7 @@ namespace Entities
         pos.y = Clamp(
             pos.y,
             0.0f,
-            Constants::screenHeight - playerHeight
+            Constants::GameScreenHeight - playerHeight
         );
 
         this->SetPos(pos);

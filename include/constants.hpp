@@ -3,13 +3,16 @@
 #include "raylib.h"
 namespace Constants {
     const int screenWidth = 800;
-    const int screenHeight = 600;
+    const int screenHeight = 700;
+    // Screen dimensions for where the actual gameplay runs 
+    const int GameScreenWidth = 800;
+    const int GameScreenHeight = 600;
     
     const float playerEdgeOffset = 5.0f;
     const float playerWidth = 50.0f;
     const float playerSpeed = 300.0f;
-    const float playerHeight = screenHeight / 3.0f;
-    const float playerYStartPoint = screenHeight / 3.0f;
+    const float playerHeight = GameScreenHeight / 3.0f;
+    const float playerYStartPoint = GameScreenHeight / 3.0f;
 
     const float ballRadius = 15.0f;
     const float ballSpeed = 400.0f;
@@ -17,6 +20,6 @@ namespace Constants {
     const Vector2 defaultVectorVelocity = {ballSpeed, 0};
     const Vector2 defaultBallPos = {
         playerEdgeOffset + playerWidth + ballRadius,
-        screenHeight / 2.0f
+        GameScreenHeight / 2.0f
     };
 }
