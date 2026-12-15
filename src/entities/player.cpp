@@ -33,6 +33,16 @@ namespace Entities
         return this->pos.y + (Constants::playerHeight/2.0f);
     } 
 
+    int Player::GetScore()
+    {
+        return this->score;
+    }
+
+    void Player::IncrementScore()
+    {
+        ++this->score;
+    }
+
     Rectangle Player::GetBounds()
     {
          Vector2 pos = GetPos();
@@ -48,6 +58,7 @@ namespace Entities
     void Player::Reset()
     {
         this->pos = GetDefaultPlayerPos();
+        this->score = 0;
     }
 
     bool Player::GetIsMainPlayer()

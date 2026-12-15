@@ -22,8 +22,9 @@ namespace Entities
         private:
             bool isMainPlayer {false};
             Vector2 GetDefaultPlayerPos();
+            int score {0};
             
-            public:
+        public:
             Player();
             Player(bool isMainPlayer);
             void Draw();
@@ -38,5 +39,7 @@ namespace Entities
             // Is useful for calculating the area for where when the ball is present the game isn't over
             float GetBallHitPointOnXAxis();
             bool GetIsMainPlayer();
+            int GetScore();
+            void IncrementScore();
     };
 }

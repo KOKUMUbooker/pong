@@ -94,11 +94,13 @@ namespace Entities
         {
             Vector2 velocity {GetBallVelocityOnPlayerHit(player2, player2.GetIsMainPlayer())};
             this->SetVelocity(velocity);
+            player2.IncrementScore();
         }
         else if (hitPlayer1)
         {
             Vector2 velocity {GetBallVelocityOnPlayerHit(player1, player1.GetIsMainPlayer())};
             this->SetVelocity(velocity);
+            player1.IncrementScore();
         }
         else if (ballPos.y == 0) // Top wall collision
         {

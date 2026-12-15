@@ -41,19 +41,28 @@ int main()
             bool gameOver = Utils::CheckGameOver(ball.GetPos().x, ball.GetBallRadius());
             if (gameOver)
             {
-                player1.Reset();
                 player2.Reset();
                 ball.Reset();
+                player1.Reset();
             }
 
             DrawText("PLAYER 1",
                 Constants::screenWidth - 156, 
                 Constants::GameScreenHeight + 10, 
                 32, DARKGREEN);
+            DrawText(TextFormat("%d",player1.GetScore()),
+                Constants::screenWidth - 156, 
+                Constants::GameScreenHeight + 40, 
+                36, DARKGREEN);
+
             DrawText("PLAYER 2",
                 0 + Constants::playerEdgeOffset, 
                 Constants::GameScreenHeight + 10, 
                 32, BLACK);
+            DrawText(TextFormat("%d",player2.GetScore()),
+                0 + Constants::playerEdgeOffset, 
+                Constants::GameScreenHeight + 40, 
+                36, BLACK);
 
         EndDrawing();
     }
