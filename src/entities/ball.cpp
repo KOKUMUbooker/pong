@@ -3,9 +3,6 @@
 #include "player.hpp"
 #include "raylib.h"
 #include "raymath.h"
-//#include "utils.hpp"
-#include <iostream>
-
 namespace Entities 
 {
     Ball::Ball() : ballRadius {Constants::ballRadius}
@@ -20,8 +17,8 @@ namespace Entities
 
     void Ball::Reset()
     {
-        this->ballVelocity = Constants::defaultVectorVelocity;
         this->pos = Constants::defaultBallPos;
+        this->ballVelocity = Constants::defaultVectorVelocity;
     }
 
     void Ball::SetVelocity(Vector2 velocity)
@@ -32,6 +29,11 @@ namespace Entities
     Vector2 Ball::GetVelocity()
     {
         return this->ballVelocity;
+    }
+
+    float Ball::GetBallRadius()
+    {
+        return this->ballRadius;
     }
 
     Vector2 Ball::GetNextPosition(Vector2& ballPos)
@@ -122,12 +124,6 @@ namespace Entities
         
         pos = GetNextPosition(pos);
         pos = HandleCollision(pos, player1, player2);
-
-        // Win condition
-        if ( !(pos.x > player2.GetBallHitPointOnXAxis() && pos.x < player1.GetBallHitPointOnXAxis()) )
-        {
-            std::cout << "GAME OVER\n";
-        }
 
         this->SetPos(pos);
     }

@@ -23,5 +23,6 @@ namespace Entities
             void HandleMotion(Player& player1, Player& player2);
             void SetVelocity(Vector2 dir);
             Vector2 GetVelocity();
+            float GetBallRadius();
     };
 }
