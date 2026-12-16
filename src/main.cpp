@@ -3,7 +3,11 @@
 #include "player.hpp"
 #include "ball.hpp"
 #include <cstdlib>
+#include <iostream>
 #include "utils.hpp"
+
+#define RAYGUI_IMPLEMENTATION
+#include "raygui.h"
 
 int main()
 {
@@ -12,7 +16,8 @@ int main()
     Entities::Player player2 {false};
     Entities::Ball ball {};
 
-    Image gameIcon = LoadImage("resources/logo.png");  
+    Image gameIcon = LoadImage("resources/logo.png"); 
+    bool gameOver {false};
 
     // Initialize window
     InitWindow(Constants::screenWidth, Constants::screenHeight, "Pong");
@@ -38,12 +43,40 @@ int main()
             
             ball.HandleMotion(player1, player2);
             ball.Draw();
-            bool gameOver = Utils::CheckGameOver(ball.GetPos().x, ball.GetBallRadius());
+            if (gameOver != true)
+            {
+                gameOver = Utils::CheckGameOver(ball.GetPos().x, ball.GetBallRadius());
+            }
+            
             if (gameOver)
             {
-                player2.Reset();
-                ball.Reset();
-                player1.Reset();
+                // stop the ball 
+                ball.SetVelocity({0.0f, 0.0f });
+                ball.SetPos({Constants::GameScreenWidth / 2.0f, Constants::GameScreenHeight / 2.0f});
+                Rectangle rec {Constants::GameScreenWidth / 4.0f,
+                     Constants::GameScreenHeight / 3.0, 
+                     Constants::GameScreenWidth / 2.0f,
+                    Constants::GameScreenHeight / 3.0f};
+                int btnActive {0};
+                int res = GuiMessageBox(rec, 
+                    "Game Over", 
+                    TextFormat("Player %d won has won this game [^~^]", player1.GetScore() > player2.GetScore() ? 1 : 2), 
+                    "BACK T0 MENU\nRESTART", &btnActive);
+                if (res != 0)
+                    std::cout << "Res : " << res << " btnActive : " << btnActive << "\n";
+
+                if (btnActive == 2) // if restart is clicked
+                {
+                    player2.Reset();
+                    ball.Reset();
+                    player1.Reset();
+                    gameOver = false;
+                } 
+                else if (btnActive == 0 || btnActive == 1) // if x or back to menu is clicked 
+                {
+                 // TODO: Implement this UI
+                }
+                
             }
 
             DrawText("PLAYER 1",

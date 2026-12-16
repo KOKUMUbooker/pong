@@ -23,7 +23,7 @@ namespace Utils
         if (ballXPos == 0 || ballXPos == (Constants::GameScreenWidth - ballRadius))
         {
             gameOver = true;
-            std::cout << "GAME OVER\n";
+            //std::cout << "GAME OVER\n";
         }
 
         return gameOver;
