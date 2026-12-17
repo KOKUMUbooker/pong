@@ -3,6 +3,7 @@
 #include <iostream>
 #include "constants.hpp"
 #include "raylib.h"
+#include "raygui.h"
 
 namespace Utils 
 {
@@ -36,4 +37,72 @@ namespace Utils
 
         DrawLineV(gameBottomLeft, gameBotomRight, BLACK);
     }
+
+    void DrawBottomGameSection(int Player1Score, int player2Score)
+    {
+        DrawGameScreenDivider();
+
+        DrawText("PLAYER 1",
+                Constants::screenWidth - 156, 
+                Constants::GameScreenHeight + 10, 
+                32, DARKGREEN);
+            DrawText(TextFormat("%d", Player1Score),
+                Constants::screenWidth - 156, 
+                Constants::GameScreenHeight + 40, 
+                36, DARKGREEN);
+
+            DrawText("PLAYER 2",
+                0 + Constants::playerEdgeOffset, 
+                Constants::GameScreenHeight + 10, 
+                32, BLACK);
+            DrawText(TextFormat("%d", player2Score),
+                0 + Constants::playerEdgeOffset, 
+                Constants::GameScreenHeight + 40, 
+                36, BLACK);
+    }
+
+    void RestartGame(bool& gameOver, Entities::Player& player1, Entities::Player& player2, Entities::Ball& ball)
+    {
+        player2.Reset();
+        ball.Reset();
+        player1.Reset();
+        gameOver = false;
+    }
+
+    void HandleGameover(bool& gameOver,Entities::Player& player1, Entities::Player& player2, Entities::Ball& ball)
+    {
+        if (gameOver != true)
+            {
+                gameOver = CheckGameOver(ball.GetPos().x, ball.GetBallRadius());
+            }
+            
+            if (gameOver)
+            {
+                // stop the ball 
+                ball.SetVelocity({0.0f, 0.0f });
+                ball.SetPos({Constants::GameScreenWidth / 2.0f, Constants::GameScreenHeight / 2.0f});
+                Rectangle rec {Constants::GameScreenWidth / 4.0f,
+                     Constants::GameScreenHeight / 3.0, 
+                     Constants::GameScreenWidth / 2.0f,
+                    Constants::GameScreenHeight / 3.0f};
+                int btnActive {0};
+                int res = GuiMessageBox(rec, 
+                    "Game Over", 
+                    TextFormat("Player %d won has won this game [^~^]", player1.GetScore() > player2.GetScore() ? 1 : 2), 
+                    "BACK T0 MENU\nRESTART", &btnActive);
+                if (res != 0)
+                    std::cout << "Res : " << res << " btnActive : " << btnActive << "\n";
+
+                if (btnActive == 2) // if restart is clicked
+                {
+                    RestartGame(gameOver, player1, player2, ball);
+                } 
+                else if (btnActive == 0 || btnActive == 1) // if x or back to menu is clicked 
+                {
+                 // TODO: Implement this UI
+                }
+                
+            }
+    }
+
 }
