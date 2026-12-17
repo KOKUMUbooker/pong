@@ -4,6 +4,7 @@
 #include "ball.hpp"
 #include <cstdlib>
 #include "utils.hpp"
+#include "screens.hpp"
 
 #define RAYGUI_IMPLEMENTATION
 #include "raygui.h"
@@ -17,6 +18,7 @@ int main()
 
     Image gameIcon = LoadImage("resources/logo.png"); 
     bool gameOver {false};
+    UI::Screens currentScreen { UI::Screens::GameScreen };
 
     // Initialize window
     InitWindow(Constants::screenWidth, Constants::screenHeight, "Pong");
@@ -32,17 +34,34 @@ int main()
 
             ClearBackground(RAYWHITE);
 
-            player1.Draw();
-            player1.HandleInput();
-            player2.Draw();
-            player2.HandleAI(ball.GetPos());
-            //player2.TempPlayer2HandleInput(); // TODO: Remember to remove this as this will have its own AI
-            
-            ball.HandleMotion(player1, player2);
-            ball.Draw();
-            Utils::HandleGameover(gameOver, player1, player2, ball);
+            switch (currentScreen) {
+                case UI::Home:
+                    break;
 
-            Utils::DrawBottomGameSection(player1.GetScore(), player2.GetScore());
+                case UI::GameScreen:
+                    player1.Draw();
+                    player1.HandleInput();
+                    player2.Draw();
+                    player2.HandleAI(ball.GetPos());
+                    //player2.TempPlayer2HandleInput(); // TODO: Remember to remove this as this will have its own AI
+                    
+                    ball.HandleMotion(player1, player2);
+                    ball.Draw();
+                    Utils::HandleGameover(gameOver, player1, player2, ball);
+                    Utils::DrawBottomGameSection(player1.GetScore(), player2.GetScore());
+                    break;
+
+                case UI::Settings:
+                    break;
+
+                case UI::Help:
+                    break;
+
+                case UI::About:
+                    break;
+            }
+
+           
 
         EndDrawing();
     }
