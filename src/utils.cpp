@@ -4,6 +4,7 @@
 #include "constants.hpp"
 #include "raylib.h"
 #include "raygui.h"
+#include "screens.hpp"
 
 namespace Utils 
 {
@@ -69,7 +70,7 @@ namespace Utils
         gameOver = false;
     }
 
-    void HandleGameover(bool& gameOver,Entities::Player& player1, Entities::Player& player2, Entities::Ball& ball)
+    void HandleGameover(UI::Screens& currentScreen ,bool& gameOver,Entities::Player& player1, Entities::Player& player2, Entities::Ball& ball)
     {
         if (gameOver != true)
             {
@@ -85,21 +86,33 @@ namespace Utils
                      Constants::GameScreenHeight / 3.0, 
                      Constants::GameScreenWidth / 2.0f,
                     Constants::GameScreenHeight / 3.0f};
-                int btnActive {0};
-                int res = GuiMessageBox(rec, 
-                    "Game Over", 
-                    TextFormat("Player %d won has won this game [^~^]", player1.GetScore() > player2.GetScore() ? 1 : 2), 
-                    "BACK T0 MENU\nRESTART", &btnActive);
-                if (res != 0)
-                    std::cout << "Res : " << res << " btnActive : " << btnActive << "\n";
+                
+                const char* message;
+                if (player1.GetScore() > player2.GetScore())
+                    message = "Player 1 won this game [^~^]";
+                else if (player2.GetScore() > player1.GetScore())
+                    message = "Player 2 won this game [^~^]";
+                else
+                    message = "It's a draw!";
 
-                if (btnActive == 2) // if restart is clicked
+                int btnActive {0};
+                int anyBtnPressed = GuiMessageBox(rec, 
+                    "Game Over", message,
+                    "BACK T0 MENU;RESTART", &btnActive);
+
+                if (btnActive == 1) // if x or back to menu is clicked 
+                {
+                    currentScreen = UI::Screens::Home;
+                    RestartGame(gameOver, player1, player2, ball);
+                }
+                else if (btnActive == 2) // if restart is clicked
                 {
                     RestartGame(gameOver, player1, player2, ball);
-                } 
-                else if (btnActive == 0 || btnActive == 1) // if x or back to menu is clicked 
+                }
+                else if (btnActive == 0 && anyBtnPressed == 1) // if x is pressed
                 {
-                 // TODO: Implement this UI
+                    currentScreen = UI::Screens::Home;
+                    RestartGame(gameOver, player1, player2, ball);
                 }
                 
             }

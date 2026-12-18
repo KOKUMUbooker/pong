@@ -1,6 +1,7 @@
+#pragma once
 #include "ball.hpp"
 #include "player.hpp"
-#pragma once
+#include "screens.hpp"
 
 namespace Utils 
 {
@@ -9,5 +10,5 @@ namespace Utils
     void DrawGameScreenDivider();
     void DrawBottomGameSection(int Player1Score, int player2Score);
     void RestartGame(bool& gameOver, Entities::Player& player1, Entities::Player& player2, Entities::Ball& ball);
-    void HandleGameover(bool& gameOver,Entities::Player& player1, Entities::Player& player2, Entities::Ball& ball);
+    void HandleGameover(UI::Screens& currentScreen ,bool& gameOver,Entities::Player& player1, Entities::Player& player2, Entities::Ball& ball);
 }

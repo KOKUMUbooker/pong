@@ -1,3 +1,4 @@
+#include "home.hpp"
 #include "raylib.h"
 #include "constants.hpp"
 #include "player.hpp"
@@ -18,7 +19,10 @@ int main()
 
     Image gameIcon = LoadImage("resources/logo.png"); 
     bool gameOver {false};
-    UI::Screens currentScreen { UI::Screens::GameScreen };
+    UI::Screens currentScreen { UI::Screens::Home };
+
+    // Screens 
+    UI::HomeScreen home {};
 
     // Initialize window
     InitWindow(Constants::screenWidth, Constants::screenHeight, "Pong");
@@ -36,6 +40,7 @@ int main()
 
             switch (currentScreen) {
                 case UI::Home:
+                    home.Draw(currentScreen);
                     break;
 
                 case UI::GameScreen:
@@ -47,7 +52,7 @@ int main()
                     
                     ball.HandleMotion(player1, player2);
                     ball.Draw();
-                    Utils::HandleGameover(gameOver, player1, player2, ball);
+                    Utils::HandleGameover(currentScreen ,gameOver, player1, player2, ball);
                     Utils::DrawBottomGameSection(player1.GetScore(), player2.GetScore());
                     break;
 

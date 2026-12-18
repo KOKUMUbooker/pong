@@ -23,4 +23,7 @@ namespace Constants {
         playerEdgeOffset + playerWidth + ballRadius - 8,
         GameScreenHeight / 2.0f
     };
+
+    const float UIBtnHeight { 48.0f };
+    const float UIBtnWidth { 48.0f };
 }
