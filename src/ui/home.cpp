@@ -22,7 +22,7 @@ namespace UI
        GuiGroupBox(this->sectionBounds, "PONG"); 
     }
     
-    void HomeScreen::DrawBtn(Screens& currentScreen, const char* btnTxt , float heightOffset)
+    void HomeScreen::DrawBtn(Screens& currentScreen, Screens targetScreen, const char* btnTxt , float heightOffset)
     {
         Rectangle playGameBtn {
             this->sectionBounds.x + (Constants::screenWidth * 0.25f),
@@ -32,26 +32,15 @@ namespace UI
         };
         bool clicked = GuiButton(playGameBtn, btnTxt);
         if (clicked)
-            currentScreen = Screens::GameScreen;
-    }
-
-    void HomeScreen::DrawPlayGameBtn(Screens& currentScreen)
-    {
-        Rectangle playGameBtn {
-            this->sectionBounds.x + (Constants::screenWidth * 0.25f),
-            this->sectionBounds.y + Constants::UIBtnHeight,
-            Constants::screenWidth * 0.25,
-            Constants::UIBtnHeight
-        };
-        bool clicked = GuiButton(playGameBtn, "Play Game");
-        if (clicked)
-            currentScreen = Screens::GameScreen;
+            currentScreen = targetScreen;
     }
 
     void HomeScreen::Draw(Screens& currentScreen)
     {
         DrawSectionBounds();
-        DrawBtn(currentScreen, "Play Game", Constants::UIBtnHeight);
-        // DrawPlayGameBtn(currentScreen);
+        DrawBtn(currentScreen, Screens::GameScreen ,"Play Game", Constants::UIBtnHeight);
+        DrawBtn(currentScreen,  Screens::Settings ,"Settings", Constants::UIBtnHeight * 2 + (Constants::UIBtnHeight/2));
+        DrawBtn(currentScreen,  Screens::Help ,"Help", Constants::UIBtnHeight * 4);
+        DrawBtn(currentScreen,  Screens::About ,"About", Constants::UIBtnHeight * 5 + (Constants::UIBtnHeight/2));
     }
 }
