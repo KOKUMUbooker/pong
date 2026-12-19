@@ -11,4 +11,5 @@ namespace Utils
     void DrawBottomGameSection(int Player1Score, int player2Score);
     void RestartGame(bool& gameOver, Entities::Player& player1, Entities::Player& player2, Entities::Ball& ball);
     void HandleGameover(UI::Screens& currentScreen ,bool& gameOver,Entities::Player& player1, Entities::Player& player2, Entities::Ball& ball);
+    void GoToHomeScreen(UI::Screens& data);
 }

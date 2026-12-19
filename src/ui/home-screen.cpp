@@ -1,4 +1,4 @@
-#include "home.hpp"
+#include "home-screen.hpp"
 #include "constants.hpp"
 #include "raygui.h"
 #include "raylib.h"
@@ -7,14 +7,14 @@
 
 namespace UI 
 {
-    HomeScreen::HomeScreen()
+    HomeScreen::HomeScreen() 
     {
         this->sectionBounds = Rectangle {
             .x = Constants::screenHeight * 0.15f,
             .y = Constants::screenWidth * 0.1f,
             .width = Constants::screenWidth * 0.75f,
             .height = Constants::screenHeight * 0.75f
-       };
+        };
     }
 
     void HomeScreen::DrawSectionBounds()

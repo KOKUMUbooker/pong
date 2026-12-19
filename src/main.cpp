@@ -1,4 +1,3 @@
-#include "home.hpp"
 #include "raylib.h"
 #include "constants.hpp"
 #include "player.hpp"
@@ -6,6 +5,10 @@
 #include <cstdlib>
 #include "utils.hpp"
 #include "screens.hpp"
+#include "home-screen.hpp"
+#include "settings-screen.hpp"
+#include "about-screen.hpp"
+#include "help-screen.hpp"
 
 #define RAYGUI_IMPLEMENTATION
 #include "raygui.h"
@@ -16,18 +19,24 @@ int main()
     Entities::Player player1 (true);
     Entities::Player player2 {false};
     Entities::Ball ball {};
-
-    Image gameIcon = LoadImage("resources/logo.png"); 
-    bool gameOver {false};
-    UI::Screens currentScreen { UI::Screens::Home };
-
-    // Screens 
+    
+    // Screens
     UI::HomeScreen home {};
-
+    UI::SettingsScreen settings {};
+    UI::HelpScreen help {};
+    UI::AboutScreen about {};
+    
+    Image gameIcon = LoadImage("resources/logo.png"); 
+    // Ensure the pixel format is 32-bit RGBA 
+    ImageFormat(&gameIcon, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8);
+    
+    // Game state
+    UI::Screens currentScreen { UI::Screens::Home };
+    bool gameOver {false};
+    
     // Initialize window
     InitWindow(Constants::screenWidth, Constants::screenHeight, "Pong");
     SetWindowIcon(gameIcon);
-
     SetTargetFPS(60);
 
     // Game loop
@@ -57,12 +66,15 @@ int main()
                     break;
 
                 case UI::Settings:
+                    settings.Draw(currentScreen);
                     break;
 
                 case UI::Help:
+                    help.Draw(currentScreen);
                     break;
 
                 case UI::About:
+                    about.Draw(currentScreen);
                     break;
             }
 

@@ -1,10 +1,11 @@
 #pragma once
-
 #include "raylib.h"
+#include "base-screen.hpp"
 #include "screens.hpp"
+
 namespace UI 
 {
-    class HomeScreen
+    class HomeScreen : public BaseScreen
     {
         private:
             Rectangle sectionBounds;
@@ -15,6 +16,5 @@ namespace UI
         public:
             HomeScreen();
             void Draw(Screens& currentScreen);
-            
     };
 }
