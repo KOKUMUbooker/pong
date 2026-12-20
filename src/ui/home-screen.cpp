@@ -38,7 +38,7 @@ namespace UI
     void HomeScreen::Draw(Screens& currentScreen)
     {
         DrawSectionBounds();
-        DrawBtn(currentScreen, Screens::GameScreen ,"Play Game", Constants::UIBtnHeight);
+        DrawBtn(currentScreen, Screens::Game ,"Play Game", Constants::UIBtnHeight);
         DrawBtn(currentScreen,  Screens::Settings ,"Settings", Constants::UIBtnHeight * 2 + (Constants::UIBtnHeight/2));
         DrawBtn(currentScreen,  Screens::Help ,"Help", Constants::UIBtnHeight * 4);
         DrawBtn(currentScreen,  Screens::About ,"About", Constants::UIBtnHeight * 5 + (Constants::UIBtnHeight/2));

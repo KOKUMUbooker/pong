@@ -1,0 +1,30 @@
+#include "ball.hpp"
+#include "base-screen.hpp"
+#include "player.hpp"
+#include "screens.hpp"
+
+namespace UI 
+{
+    class GameScreen : public BaseScreen
+    {
+        private:
+            // Game entities
+            Entities::Player player1 {true};
+            Entities::Player player2 {false};
+            Entities::Ball ball {};
+
+            // Game state
+            bool gameOver {false};
+
+            // utils
+            bool CheckGameOver();
+            void DrawScreenSeparator();
+
+        public:
+            GameScreen();
+            void ResetGame();
+            void DrawScoreSection();
+            void HandleGameOver(Screens& currentScreen);
+            void Draw(Screens& currentScreen);
+    };
+}
