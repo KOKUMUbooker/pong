@@ -11,6 +11,12 @@ namespace Entities
         Bottom = 1
     };
 
+    enum WhichPlayer
+    {
+        One = 1,
+        Two = 2
+    };
+
     struct HitPointData
     {
         float Offset {0.0f};

@@ -5,7 +5,7 @@ namespace UI
 {
     class BaseScreen
     {
-        private:
+        protected:
             bool hasBackNav {false};
 
         public:
