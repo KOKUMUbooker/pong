@@ -2,9 +2,7 @@
 
 namespace UI 
 {
-    // NOTE: Remember that this enum is unscoped !!!
-    // just in case you have variables similar to these where this header file is included
-    enum Screens 
+    enum class Screens 
     {
         Home = 1,
         Game = 2,

@@ -41,23 +41,23 @@ int main()
             ClearBackground(RAYWHITE);
 
             switch (currentScreen) {
-                case UI::Home:
+                case UI::Screens::Home:
                     home.Draw(currentScreen);
                     break;
 
-                case UI::Game:
+                case UI::Screens::Game:
                     game.Draw(currentScreen);
                     break;
 
-                case UI::Settings:
+                case UI::Screens::Settings:
                     settings.Draw(currentScreen);
                     break;
 
-                case UI::Help:
+                case UI::Screens::Help:
                     help.Draw(currentScreen);
                     break;
 
-                case UI::About:
+                case UI::Screens::About:
                     about.Draw(currentScreen);
                     break;
             }
