@@ -10,7 +10,7 @@ namespace Constants {
     
     const float playerEdgeOffset = 5.0f;
     const float playerWidth = 50.0f;
-    const float playerSpeed = 300.0f;
+    const float playerSpeed = 400.0f;
     const float playerHeight = GameScreenHeight / 3.0f;
     const float playerYStartPoint = GameScreenHeight / 3.0f;
 

@@ -36,7 +36,7 @@ namespace Gameplay
             return 0.0f;
     }
 
-    void Settings::setPlayeSpeed(Entities::WhichPlayer player, float speed)
+    void Settings::setPlayerSpeed(Entities::WhichPlayer player, float speed)
     {
         if (player == Entities::WhichPlayer::One)
             this->player1Speed = speed;

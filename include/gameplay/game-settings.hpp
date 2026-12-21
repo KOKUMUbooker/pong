@@ -19,7 +19,7 @@ namespace Gameplay
             float getBallSpeed();
             void setBallSpeed(float speed);
             float getPlayerSpeed(Entities::WhichPlayer player);
-            void setPlayeSpeed(Entities::WhichPlayer player, float speed);
+            void setPlayerSpeed(Entities::WhichPlayer player, float speed);
             void ResetSettings();
     };
 }
