@@ -95,14 +95,25 @@ namespace UI
         gameSettings.setPlayeSpeed(Entities::WhichPlayer::Two, player2Speed);
 
 
-        bool clicked = GuiButton(Rectangle 
+        // Actions
+        bool resetClicked = GuiLabelButton(Rectangle 
+        {
+            this->sectionBounds.x + leftOffset,
+            this->sectionBounds.y + (itemGap*9),
+            Constants::UIBtnWidth,
+            Constants::UIBtnHeight
+        }, "RESET");
+        if (resetClicked)
+            gameSettings.ResetSettings();
+
+        bool doneClicked = GuiButton(Rectangle 
         {
             this->sectionBounds.x + (this->sectionBounds.width - Constants::UIBtnWidth) - leftOffset,
             this->sectionBounds.y + (itemGap*9),
             Constants::UIBtnWidth,
             Constants::UIBtnHeight
-        }, "RESET");
-        if (clicked)
-            gameSettings.ResetSettings();
+        }, "DONE");
+        if (doneClicked)
+            currentScreen = UI::Screens::Home;
     }
 }
