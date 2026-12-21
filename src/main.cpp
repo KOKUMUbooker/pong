@@ -1,3 +1,4 @@
+#include "game-settings.hpp"
 #include "raylib.h"
 #include "constants.hpp"
 #include <cstdlib>
@@ -24,8 +25,9 @@ int main()
     // Ensure the pixel format is 32-bit RGBA 
     ImageFormat(&gameIcon, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8);
     
-    // Current screen state
+    // Application state
     UI::Screens currentScreen { UI::Screens::Home };
+    Gameplay::Settings gameSettings {};
     
     // Initialize window
     InitWindow(Constants::screenWidth, Constants::screenHeight, "Pong");
@@ -46,11 +48,11 @@ int main()
                     break;
 
                 case UI::Screens::Game:
-                    game.Draw(currentScreen);
+                    game.Draw(currentScreen, gameSettings);
                     break;
 
                 case UI::Screens::Settings:
-                    settings.Draw(currentScreen);
+                    settings.Draw(currentScreen, gameSettings);
                     break;
 
                 case UI::Screens::Help:

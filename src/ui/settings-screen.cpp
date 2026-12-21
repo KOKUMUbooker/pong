@@ -1,16 +1,108 @@
 #include "settings-screen.hpp"
 #include "constants.hpp"
+#include "player.hpp"
 #include "raylib.h"
 #include "screens.hpp"
+#include "raygui.h"
 
 namespace UI 
 {
     SettingsScreen::SettingsScreen() : BaseScreen(true)
-    {}
+    {
+        this->sectionBounds = Rectangle {
+            .x = Constants::screenHeight * 0.15f,
+            .y = Constants::screenWidth * 0.1f,
+            .width = Constants::screenWidth * 0.75f,
+            .height = Constants::screenHeight * 0.75f
+        };
+    }
 
-    void SettingsScreen::Draw(Screens& currentScreen)
+    void SettingsScreen::Draw(Screens& currentScreen, Gameplay::Settings& gameSettings)
     {
         this->DrawBackNav(currentScreen, Screens::Home);
-        DrawText("Settings screen", Constants::screenWidth * 0.5, Constants::screenHeight * 0.5, 24, BLACK);
+        GuiGroupBox(this->sectionBounds, "SETTINGS");
+
+        float leftOffset {40.0f};
+        float itemGap {48.0f};
+        
+        // Two player mode
+        bool twoPlayerEnabled { gameSettings.get2PlayerModeEnabled() };
+        GuiCheckBox(
+            Rectangle{ 
+                this->sectionBounds.x + leftOffset, 
+                this->sectionBounds.y + itemGap, 
+                20, 
+                20 }, 
+            "Enable 2 Player Mode", 
+            &twoPlayerEnabled);
+        gameSettings.set2PlayerModeEnabled(twoPlayerEnabled);
+
+        // ball speed
+        float ballSpeed { gameSettings.getBallSpeed() };
+        DrawText("Ball speed", 
+            this->sectionBounds.x + leftOffset, 
+            this->sectionBounds.y + (itemGap*2) + 24, 
+            16, GRAY);
+        DrawText(
+            TextFormat("%.0f", ballSpeed), 
+            this->sectionBounds.x + (this->sectionBounds.width - leftOffset), 
+            this->sectionBounds.y + (itemGap*2) + 24, 
+            16, DARKBLUE);
+        GuiSliderBar(Rectangle {
+            this->sectionBounds.x + leftOffset,
+            this->sectionBounds.y + (itemGap*2) + 48,
+            this->sectionBounds.width * 0.85f,
+            24
+        }, "0", "1000", &ballSpeed, 0.0f, 1000.0f);
+        gameSettings.setBallSpeed(ballSpeed);
+
+        // player 1 speed
+        float player1Speed {gameSettings.getPlayerSpeed(Entities::WhichPlayer::One)};
+        DrawText("Player 1 speed", 
+            this->sectionBounds.x + leftOffset, 
+            this->sectionBounds.y + (itemGap*4) + 24, 
+            16, GRAY);
+        DrawText(
+            TextFormat("%.0f", player1Speed), 
+            this->sectionBounds.x + (this->sectionBounds.width - leftOffset), 
+            this->sectionBounds.y + (itemGap*4) + 24, 
+            16, DARKBLUE);
+        GuiSliderBar(Rectangle {
+            this->sectionBounds.x + leftOffset,
+            this->sectionBounds.y + (itemGap*5),
+            this->sectionBounds.width * 0.85f,
+            24
+        }, "50", "500", &player1Speed, 50.0f, 500.0f);
+        gameSettings.setPlayeSpeed(Entities::WhichPlayer::One, player1Speed);
+
+        // player 2 speed
+        float player2Speed {gameSettings.getPlayerSpeed(Entities::WhichPlayer::Two)};
+        DrawText("Player 2 speed", 
+            this->sectionBounds.x + leftOffset, 
+            this->sectionBounds.y + (itemGap*6) + 24, 
+            16, GRAY);
+        DrawText(
+            TextFormat("%.0f", player2Speed), 
+            this->sectionBounds.x + (this->sectionBounds.width - leftOffset), 
+            this->sectionBounds.y + (itemGap*6) + 24, 
+            16, DARKBLUE);
+        GuiSliderBar(Rectangle {
+            this->sectionBounds.x + leftOffset,
+            this->sectionBounds.y + (itemGap*7),
+            this->sectionBounds.width * 0.85f,
+            24
+        }, "50", "500", &player2Speed, 50.0f, 500.0f);
+        gameSettings.setPlayeSpeed(Entities::WhichPlayer::Two, player2Speed);
+
+
+        bool clicked = GuiButton(Rectangle 
+        {
+            this->sectionBounds.x + (this->sectionBounds.width - Constants::UIBtnWidth) - leftOffset,
+            this->sectionBounds.y + (itemGap*9),
+            Constants::UIBtnWidth,
+            Constants::UIBtnHeight
+        }, "RESET");
+        if (clicked)
+            gameSettings.ResetSettings();
     }
 }

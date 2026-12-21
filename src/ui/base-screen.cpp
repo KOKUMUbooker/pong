@@ -14,12 +14,12 @@ namespace UI
 
     void BaseScreen::DrawBackNav(Screens& currentScreen, Screens targetScreen)
     {
-        bool clicked = GuiButton(
+        bool clicked = GuiLabelButton(
      Rectangle {
                 Constants::screenWidth * 0.0125, 
                 Constants::screenHeight * 0.0125, 
-                Constants::UIBtnWidth + 24 , 
-                Constants::UIBtnHeight
+            Constants::UIBtnWidth + 24 , 
+            Constants::UIBtnHeight 
             }, 
             GuiIconText(ICON_ARROW_LEFT, "Back"));
         

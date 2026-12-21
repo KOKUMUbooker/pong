@@ -1,4 +1,5 @@
 #pragma once
+#include "constants.hpp"
 #include "player.hpp"
 
 namespace Gameplay 
@@ -6,18 +7,19 @@ namespace Gameplay
     class Settings
     {
         private:
-            bool twoPlayerModeEnabled;
-            float ballSpeed;
-            float player1Speed;
-            float player2Speed;
+            bool twoPlayerModeEnabled {false};
+            float ballSpeed {Constants::ballSpeed};
+            float player1Speed {Constants::playerSpeed};
+            float player2Speed {Constants::playerSpeed};
 
         public:
             Settings();
             bool get2PlayerModeEnabled();
-            void setPlayerModeEnabled(bool enabled);
+            void set2PlayerModeEnabled(bool enabled);
             float getBallSpeed();
             void setBallSpeed(float speed);
             float getPlayerSpeed(Entities::WhichPlayer player);
             void setPlayeSpeed(Entities::WhichPlayer player, float speed);
+            void ResetSettings();
     };
 }

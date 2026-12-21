@@ -2,6 +2,7 @@
 #include "base-screen.hpp"
 #include "player.hpp"
 #include "screens.hpp"
+#include "game-settings.hpp"
 
 namespace UI 
 {
@@ -25,6 +26,6 @@ namespace UI
             void ResetGame();
             void DrawScoreSection();
             void HandleGameOver(Screens& currentScreen);
-            void Draw(Screens& currentScreen);
+            void Draw(Screens& currentScreen, Gameplay::Settings& gameSettings);
     };
 }

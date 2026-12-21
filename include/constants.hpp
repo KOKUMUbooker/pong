@@ -25,5 +25,5 @@ namespace Constants {
     };
 
     const float UIBtnHeight { 48.0f };
-    const float UIBtnWidth { 48.0f };
+    const float UIBtnWidth { 64.0f };
 }

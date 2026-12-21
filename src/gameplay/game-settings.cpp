@@ -11,7 +11,7 @@ namespace Gameplay
         return this->twoPlayerModeEnabled;
     }
 
-    void Settings::setPlayerModeEnabled(bool enabled)
+    void Settings::set2PlayerModeEnabled(bool enabled)
     {
         this->twoPlayerModeEnabled = enabled;
     }
@@ -42,5 +42,13 @@ namespace Gameplay
             this->player1Speed = speed;
         else if (player == Entities::WhichPlayer::Two)
            this->player2Speed = speed;
+    }
+
+    void Settings::ResetSettings()
+    {
+        twoPlayerModeEnabled = false;
+        ballSpeed = Constants::ballSpeed;
+        player1Speed = Constants::playerSpeed;
+        player2Speed = Constants::playerSpeed;
     }
 }

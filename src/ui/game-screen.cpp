@@ -112,7 +112,7 @@ namespace UI
     }
 
 
-    void GameScreen::Draw(Screens& currentScreen)
+    void GameScreen::Draw(Screens& currentScreen, Gameplay::Settings& gameSettings)
     {
         player1.Draw();
         player1.HandleInput();
