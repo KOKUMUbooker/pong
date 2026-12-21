@@ -15,10 +15,10 @@ namespace Entities
         this->ballRadius = radius;
     }
 
-    void Ball::Reset()
+    void Ball::Reset(float gameSettingBallSpeed)
     {
         this->pos = Constants::defaultBallPos;
-        this->ballVelocity = Constants::defaultVectorVelocity;
+        this->ballVelocity = { gameSettingBallSpeed, 0.0f }; 
     }
 
     void Ball::SetVelocity(Vector2 velocity)
@@ -34,6 +34,16 @@ namespace Entities
     float Ball::GetBallRadius()
     {
         return this->ballRadius;
+    }
+
+    float Ball::GetBallSpeed()
+    {
+        return this->ballSpeed;
+    }
+
+    void Ball::setBallSpeed(float ballspeed)
+    {
+        this->ballSpeed = ballspeed;
     }
 
     Vector2 Ball::GetNextPosition(Vector2& ballPos)
@@ -57,48 +67,47 @@ namespace Entities
         return ballPos;
     }
 
-    Vector2 Ball::GetBallVelocityOnPlayerHit(Player player, bool isMainPlayer)
+    Vector2 Ball::GetBallVelocityOnPlayerHit(Player player, bool isMainPlayer, float gameSettingBallSpeed)
     {
         HitPointData hitData = player.GetPlayerHitPoint(this->pos, player.GetPlayerCenterY());
         // Utils::PrintPlayerHitpoint(hitData.hitpoint);
         float angle = hitData.Offset * Constants::maxBounceAngle;
 
         float radians = angle * DEG2RAD;
-        float speed = Constants::ballSpeed;
 
         Vector2 velocity {};
         if (isMainPlayer)
         {
             velocity = {
-                -speed * cosf(radians),
-                speed * sinf(radians)
+                -gameSettingBallSpeed * cosf(radians),
+                gameSettingBallSpeed * sinf(radians)
             };
         }
         else 
         {
             velocity = {
-                speed * cosf(radians),
-                speed * sinf(radians)
+                gameSettingBallSpeed * cosf(radians),
+                gameSettingBallSpeed * sinf(radians)
             };
         }
 
         return velocity;
     }
 
-    Vector2 Ball::HandleCollision(Vector2& ballPos, Player& player1, Player& player2)
+    Vector2 Ball::HandleCollision(Vector2& ballPos, Player& player1, Player& player2, float gameSettingBallSpeed)
     {
         bool hitPlayer1 = CheckCollisionCircleRec(ballPos, this->ballRadius, player1.GetBounds());        
         bool hitPlayer2 = CheckCollisionCircleRec(ballPos, this->ballRadius, player2.GetBounds());
 
         if (hitPlayer2)
         {
-            Vector2 velocity {GetBallVelocityOnPlayerHit(player2, player2.GetIsMainPlayer())};
+            Vector2 velocity {GetBallVelocityOnPlayerHit(player2, player2.GetIsMainPlayer(), gameSettingBallSpeed)};
             this->SetVelocity(velocity);
             player2.IncrementScore();
         }
         else if (hitPlayer1)
         {
-            Vector2 velocity {GetBallVelocityOnPlayerHit(player1, player1.GetIsMainPlayer())};
+            Vector2 velocity {GetBallVelocityOnPlayerHit(player1, player1.GetIsMainPlayer(), gameSettingBallSpeed)};
             this->SetVelocity(velocity);
             player1.IncrementScore();
         }
@@ -120,12 +129,12 @@ namespace Entities
         return ballPos;
     }
 
-    void Ball::HandleMotion(Player& player1, Player& player2)
+    void Ball::HandleMotion(Player& player1, Player& player2, float gameSettingBallSpeed)
     {
         Vector2 pos {this->GetPos()};
         
         pos = GetNextPosition(pos);
-        pos = HandleCollision(pos, player1, player2);
+        pos = HandleCollision(pos, player1, player2, gameSettingBallSpeed);
 
         this->SetPos(pos);
     }

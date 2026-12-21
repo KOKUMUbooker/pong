@@ -1,5 +1,7 @@
 #include "game-screen.hpp"
 #include "base-screen.hpp"
+#include "constants.hpp"
+#include "game-settings.hpp"
 #include "player.hpp"
 #include "raylib.h"
 #include "screens.hpp"
@@ -10,10 +12,10 @@ namespace UI
     GameScreen::GameScreen() : BaseScreen(false)
     { }
 
-    void GameScreen::ResetGame()
+    void GameScreen::ResetGame(float gameSettingBallSpeed)
     {
         this->player2.Reset();
-        this->ball.Reset();
+        this->ball.Reset(gameSettingBallSpeed);
         this->player1.Reset();
         this->gameOver = false;
     }
@@ -44,8 +46,8 @@ namespace UI
     {
         DrawScreenSeparator();
 
-        DrawText("PLAYER 1",
-                Constants::screenWidth - 156, 
+        DrawText("PLAYER ONE",
+                Constants::GameScreenWidth - 216, 
                 Constants::GameScreenHeight + 10, 
                 32, DARKGREEN);
         DrawText(TextFormat("%d", player1.GetScore()),
@@ -53,7 +55,7 @@ namespace UI
             Constants::GameScreenHeight + 40, 
             36, DARKGREEN);
 
-        DrawText("PLAYER 2",
+        DrawText("PLAYER TWO",
             0 + Constants::playerEdgeOffset, 
             Constants::GameScreenHeight + 10, 
             32, BLACK);
@@ -63,7 +65,7 @@ namespace UI
             36, BLACK);
     }
 
-    void GameScreen::HandleGameOver(Screens& currentScreen)
+    void GameScreen::HandleGameOver(Screens& currentScreen, float gameSettingBallSpeed)
     {
         if (gameOver != true)
         {
@@ -96,33 +98,31 @@ namespace UI
             if (btnActive == 1) // if x or back to menu is clicked 
             {
                 currentScreen = UI::Screens::Home;
-                ResetGame();
+                ResetGame(gameSettingBallSpeed);
             }
             else if (btnActive == 2) // if restart is clicked
             {
-                ResetGame();
+                ResetGame(gameSettingBallSpeed);
             }
             else if (btnActive == 0 && anyBtnPressed == 1) // if x is pressed
             {
                 currentScreen = UI::Screens::Home;
-                ResetGame();
+                ResetGame(gameSettingBallSpeed);
             }
             
         }
     }
 
-
     void GameScreen::Draw(Screens& currentScreen, Gameplay::Settings& gameSettings)
     {
         player1.Draw();
-        player1.HandleInput();
+        player1.HandleInput(gameSettings.getPlayerSpeed(Entities::WhichPlayer::One));
         player2.Draw();
-        player2.HandleAI(ball.GetPos());
-        //player2.TempPlayer2HandleInput(); // TODO: Remember to remove this as this will have its own AI
+        player2.HandleAI(ball.GetPos(), gameSettings.get2PlayerModeEnabled(), gameSettings.getPlayerSpeed(Entities::WhichPlayer::Two));
         
-        ball.HandleMotion(player1, player2);
+        ball.HandleMotion(player1, player2, gameSettings.getBallSpeed());
         ball.Draw();
-        HandleGameOver(currentScreen);
-        DrawScoreSection();
+        this->HandleGameOver(currentScreen, gameSettings.getBallSpeed());
+        this->DrawScoreSection();
     }
 }

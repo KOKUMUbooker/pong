@@ -23,9 +23,9 @@ namespace UI
 
         public:
             GameScreen();
-            void ResetGame();
+            void ResetGame(float gameSettingBallSpeed);
             void DrawScoreSection();
-            void HandleGameOver(Screens& currentScreen);
+            void HandleGameOver(Screens& currentScreen, float gameSettingBallSpeed);
             void Draw(Screens& currentScreen, Gameplay::Settings& gameSettings);
     };
 }

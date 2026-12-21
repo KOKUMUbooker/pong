@@ -66,6 +66,26 @@ namespace Entities
         return this->isMainPlayer;
     }
 
+    float Player::getPlayerHeight()
+    {
+        return this->playerHeight;
+    }
+
+    void Player::setPlayerHeight(float playerHeight)
+    {
+        this->playerHeight = playerHeight;
+    }
+
+    float Player::getPlayerSpeed()
+    {
+        return this->playerSpeed;
+    }
+
+    void Player::setPlayerSpeed(float playerSpeed)
+    {
+        this->playerSpeed = playerSpeed;
+    }
+
     float Player::GetBallHitPointOnXAxis()
     {
         float point { Constants::playerEdgeOffset + Constants::playerWidth };
@@ -105,7 +125,7 @@ namespace Entities
         }
     }
 
-    void Player::HandleInput()
+    void Player::HandleInput(float player1Speed)
     {
         if (!this->isMainPlayer)
             return;
@@ -114,25 +134,31 @@ namespace Entities
         Vector2 pos = this->GetPos();
 
         if (IsKeyDown(KEY_UP))
-            pos.y -= Constants::playerSpeed * deltaTime;
+            pos.y -= player1Speed * deltaTime;
 
         if (IsKeyDown(KEY_DOWN))
-            pos.y += Constants::playerSpeed * deltaTime;
+            pos.y += player1Speed * deltaTime;
 
         pos.y = Clamp(
             pos.y,
             0.0f,
-            Constants::GameScreenHeight - Constants::playerHeight
+            Constants::GameScreenHeight - this->playerHeight
         );
 
         this->SetPos(pos);
     }
 
     // NOTE: in raylib the lower you go the higher y-axis increases
-    void Player::HandleAI(Vector2 ballPos)
+    void Player::HandleAI(Vector2 ballPos, bool twoPlayerModeEnabled, float player2Speed)
     {
         if (this->isMainPlayer)
             return;
+
+        if (twoPlayerModeEnabled)
+        {
+            this->Player2HandleInput();
+            return;
+        }
 
         float deltaTime = GetFrameTime();
         Vector2 pos = this->GetPos();
@@ -144,11 +170,11 @@ namespace Entities
         // If ball is lower that player, the difference is negative hence comparison against -deadzone
         if (difference < -deadZone)
         {
-            pos.y += Constants::playerSpeed * deltaTime; // Move player down
+            pos.y += player2Speed * deltaTime; // Move player down
         }
         else if (difference > deadZone)
         {
-            pos.y -= Constants::playerSpeed * deltaTime; // Move the player up
+            pos.y -= player2Speed * deltaTime; // Move the player up
         }
 
         pos.y = Clamp(
@@ -160,8 +186,7 @@ namespace Entities
         this->SetPos(pos);
     }
 
-    // TODO: Remember TO REMOVE THIS
-    void Player::TempPlayer2HandleInput() 
+    void Player::Player2HandleInput() 
     {
         if (this->isMainPlayer)
             return;
@@ -169,18 +194,16 @@ namespace Entities
         float deltaTime = GetFrameTime();
         Vector2 pos = this->GetPos();
 
-        const float playerHeight = Constants::GameScreenHeight / 3.0f;
-
         if (IsKeyDown(KEY_W))
-            pos.y -= Constants::playerSpeed * deltaTime;
+            pos.y -= this->playerSpeed * deltaTime;
 
         if (IsKeyDown(KEY_S))
-            pos.y += Constants::playerSpeed * deltaTime;
+            pos.y += this->playerSpeed * deltaTime;
 
         pos.y = Clamp(
             pos.y,
             0.0f,
-            Constants::GameScreenHeight - playerHeight
+            Constants::GameScreenHeight - this->playerHeight
         );
 
         this->SetPos(pos);

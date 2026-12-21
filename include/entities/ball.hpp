@@ -9,20 +9,23 @@ namespace Entities
     class Ball : public Entity
     {
         private:
-            float ballRadius;
-            Vector2 ballVelocity {Constants::defaultVectorVelocity}; // Initial velocity is on a straight line
+            float ballRadius { Constants::ballRadius };
+            float ballSpeed { Constants::ballSpeed };
+            Vector2 ballVelocity { Constants::ballSpeed, 0.0f }; // Initial velocity is on a straight line on x axis
             Vector2 GetNextPosition(Vector2& ballPos); 
-            Vector2 HandleCollision(Vector2& ballPos, Player& player1, Player& player2); 
-            Vector2 GetBallVelocityOnPlayerHit(Player player1, bool isMainPlayer);
+            Vector2 HandleCollision(Vector2& ballPos, Player& player1, Player& player2, float gameSettingBallSpeed); 
+            Vector2 GetBallVelocityOnPlayerHit(Player player1, bool isMainPlayer, float gameSettingBallSpeed);
             
         public:
             Ball();
             Ball(float Radius);
             void Draw();
-            void Reset();
-            void HandleMotion(Player& player1, Player& player2);
+            void Reset(float gameSettingBallSpeed);
+            void HandleMotion(Player& player1, Player& player2, float gameSettingBallSpeed);
             void SetVelocity(Vector2 dir);
             Vector2 GetVelocity();
             float GetBallRadius();
+            float GetBallSpeed();
+            void setBallSpeed(float ballspeed);
     };
 }

@@ -1,4 +1,5 @@
 #pragma once
+#include "constants.hpp"
 #include "entity.hpp"
 #include "raylib.h"
 
@@ -28,6 +29,8 @@ namespace Entities
         private:
             bool isMainPlayer {false};
             Vector2 GetDefaultPlayerPos();
+            float playerHeight { Constants::playerHeight };
+            float playerSpeed { Constants::playerSpeed };
             int score {0};
             
         public:
@@ -35,9 +38,9 @@ namespace Entities
             Player(bool isMainPlayer);
             void Draw();
             void Reset();
-            void HandleInput();
-            void HandleAI(Vector2 ballPos);
-            void TempPlayer2HandleInput();
+            void HandleInput(float player1Speed);
+            void HandleAI(Vector2 ballPos, bool twoPlayerModeEnabled, float player2Speed);
+            void Player2HandleInput();
             Rectangle GetBounds();
             float GetPlayerCenterY();
             HitPointData GetPlayerHitPoint(Vector2& ballPos, float playerCenterY);
@@ -47,5 +50,9 @@ namespace Entities
             bool GetIsMainPlayer();
             int GetScore();
             void IncrementScore();
+            float getPlayerHeight();
+            void setPlayerHeight(float playerHeight);
+            float getPlayerSpeed();
+            void setPlayerSpeed(float playerSpeed);
     };
 }
