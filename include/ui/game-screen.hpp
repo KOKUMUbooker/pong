@@ -16,6 +16,7 @@ namespace UI
 
             // Game state
             bool gameOver {false};
+            bool gamePaused {false};
 
             // utils
             bool CheckGameOver();
@@ -26,6 +27,7 @@ namespace UI
             void ResetGame(float gameSettingBallSpeed);
             void DrawScoreSection();
             void HandleGameOver(Screens& currentScreen, float gameSettingBallSpeed);
+            void DrawPauseMenu(Screens& currentScreen);
             void Draw(Screens& currentScreen, Gameplay::Settings& gameSettings);
     };
 }

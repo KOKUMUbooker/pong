@@ -125,8 +125,11 @@ namespace Entities
         }
     }
 
-    void Player::HandleInput(float player1Speed)
+    void Player::HandleInput(float player1Speed, bool gamePaused)
     {
+        if (gamePaused)
+            return;
+
         if (!this->isMainPlayer)
             return;
 
@@ -149,8 +152,11 @@ namespace Entities
     }
 
     // NOTE: in raylib the lower you go the higher y-axis increases
-    void Player::HandleAI(Vector2 ballPos, bool twoPlayerModeEnabled, float player2Speed)
+    void Player::HandleAI(Vector2 ballPos, bool twoPlayerModeEnabled, float player2Speed, bool gamePaused)
     {
+        if (gamePaused)
+            return;
+
         if (this->isMainPlayer)
             return;
 

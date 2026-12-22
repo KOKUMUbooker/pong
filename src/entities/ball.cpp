@@ -129,8 +129,11 @@ namespace Entities
         return ballPos;
     }
 
-    void Ball::HandleMotion(Player& player1, Player& player2, float gameSettingBallSpeed)
+    void Ball::HandleMotion(Player& player1, Player& player2, float gameSettingBallSpeed, bool gamePaused)
     {
+        if (gamePaused)
+            return;
+
         Vector2 pos {this->GetPos()};
         
         pos = GetNextPosition(pos);

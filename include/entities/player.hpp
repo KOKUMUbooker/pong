@@ -38,8 +38,8 @@ namespace Entities
             Player(bool isMainPlayer);
             void Draw();
             void Reset();
-            void HandleInput(float player1Speed);
-            void HandleAI(Vector2 ballPos, bool twoPlayerModeEnabled, float player2Speed);
+            void HandleInput(float player1Speed, bool gamePaused);
+            void HandleAI(Vector2 ballPos, bool twoPlayerModeEnabled, float player2Speed, bool gamePaused);
             void Player2HandleInput();
             Rectangle GetBounds();
             float GetPlayerCenterY();

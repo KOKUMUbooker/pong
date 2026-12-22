@@ -41,6 +41,11 @@ namespace UI
 
         return gameOver;
     }
+    
+    void GameScreen::DrawPauseMenu(Screens& currentScreen)
+    {
+
+    }
 
     void GameScreen::DrawScoreSection()
     {
@@ -54,6 +59,16 @@ namespace UI
             Constants::screenWidth - 156, 
             Constants::GameScreenHeight + 40, 
             36, DARKGREEN);
+
+        bool pauseClicked = GuiButton(
+            Rectangle {
+                Constants::GameScreenWidth * 0.45,
+                Constants::GameScreenHeight + 10,
+                Constants::UIBtnWidth + 24,
+                Constants::UIBtnHeight }, 
+            GuiIconText(ICON_PLAYER_PAUSE, "PAUSE"));
+        if (pauseClicked)
+            this->gamePaused = true;
 
         DrawText("PLAYER TWO",
             0 + Constants::playerEdgeOffset, 
@@ -115,12 +130,19 @@ namespace UI
 
     void GameScreen::Draw(Screens& currentScreen, Gameplay::Settings& gameSettings)
     {
+        if (this->gamePaused)
+        {
+            this->DrawPauseMenu(currentScreen);
+        }
+
         player1.Draw();
-        player1.HandleInput(gameSettings.getPlayerSpeed(Entities::WhichPlayer::One));
+        player1.HandleInput(gameSettings.getPlayerSpeed(Entities::WhichPlayer::One),
+             this->gamePaused);
         player2.Draw();
-        player2.HandleAI(ball.GetPos(), gameSettings.get2PlayerModeEnabled(), gameSettings.getPlayerSpeed(Entities::WhichPlayer::Two));
+        player2.HandleAI(ball.GetPos(), gameSettings.get2PlayerModeEnabled(), 
+            gameSettings.getPlayerSpeed(Entities::WhichPlayer::Two), this->gamePaused);
         
-        ball.HandleMotion(player1, player2, gameSettings.getBallSpeed());
+        ball.HandleMotion(player1, player2, gameSettings.getBallSpeed(), this->gamePaused);
         ball.Draw();
         this->HandleGameOver(currentScreen, gameSettings.getBallSpeed());
         this->DrawScoreSection();

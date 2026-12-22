@@ -21,7 +21,7 @@ namespace Entities
             Ball(float Radius);
             void Draw();
             void Reset(float gameSettingBallSpeed);
-            void HandleMotion(Player& player1, Player& player2, float gameSettingBallSpeed);
+            void HandleMotion(Player& player1, Player& player2, float gameSettingBallSpeed, bool gamePaused);
             void SetVelocity(Vector2 dir);
             Vector2 GetVelocity();
             float GetBallRadius();
