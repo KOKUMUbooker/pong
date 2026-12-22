@@ -18,6 +18,7 @@ namespace UI
         this->ball.Reset(gameSettingBallSpeed);
         this->player1.Reset();
         this->gameOver = false;
+        this->gamePaused = false;
     }
 
     void GameScreen::DrawScreenSeparator()
@@ -44,7 +45,15 @@ namespace UI
     
     void GameScreen::DrawPauseMenu(Screens& currentScreen)
     {
+        Rectangle pauseMenuBounds {
+            .x = Constants::screenWidth * 0.175f,
+            .y = Constants::screenHeight * 0.1f,
+            .width = Constants::screenHeight * 0.75f,
+            .height = Constants::screenWidth * 0.65f
+        };
 
+        if(GuiWindowBox(pauseMenuBounds, "PAUSE"))
+            this->gamePaused = false;
     }
 
     void GameScreen::DrawScoreSection()
@@ -130,9 +139,9 @@ namespace UI
 
     void GameScreen::Draw(Screens& currentScreen, Gameplay::Settings& gameSettings)
     {
-        if (this->gamePaused)
+        if (IsKeyPressed(KEY_ESCAPE)) // Implement toggle behaviour
         {
-            this->DrawPauseMenu(currentScreen);
+            this->gamePaused = !this->gamePaused;
         }
 
         player1.Draw();
@@ -146,5 +155,10 @@ namespace UI
         ball.Draw();
         this->HandleGameOver(currentScreen, gameSettings.getBallSpeed());
         this->DrawScoreSection();
+
+        if (this->gamePaused) // DONE LAST to ensure that it appears on top of the game
+        {
+            this->DrawPauseMenu(currentScreen);
+        }
     }
 }

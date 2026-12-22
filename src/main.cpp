@@ -33,6 +33,7 @@ int main()
     InitWindow(Constants::screenWidth, Constants::screenHeight, "Pong");
     SetWindowIcon(gameIcon);
     SetTargetFPS(60);
+    SetExitKey(KEY_NULL); // Prevent presing Esc btn from closing window
 
     // Game loop
     while (!WindowShouldClose())
