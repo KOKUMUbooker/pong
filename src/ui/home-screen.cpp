@@ -22,7 +22,7 @@ namespace UI
        GuiGroupBox(this->sectionBounds, "PONG"); 
     }
     
-    void HomeScreen::DrawBtn(Screens& currentScreen, Screens targetScreen, const char* btnTxt , float heightOffset)
+    void HomeScreen::DrawNavBtn(Screens& currentScreen, Screens targetScreen, const char* btnTxt , float heightOffset)
     {
         Rectangle playGameBtn {
             this->sectionBounds.x + (Constants::screenWidth * 0.25f),
@@ -38,9 +38,21 @@ namespace UI
     void HomeScreen::Draw(Screens& currentScreen)
     {
         DrawSectionBounds();
-        DrawBtn(currentScreen, Screens::Game ,"Play Game", Constants::UIBtnHeight);
-        DrawBtn(currentScreen,  Screens::Settings ,"Settings", Constants::UIBtnHeight * 2 + (Constants::UIBtnHeight/2));
-        DrawBtn(currentScreen,  Screens::Help ,"Help", Constants::UIBtnHeight * 4);
-        DrawBtn(currentScreen,  Screens::About ,"About", Constants::UIBtnHeight * 5 + (Constants::UIBtnHeight/2));
+        DrawNavBtn(currentScreen, Screens::Game , GuiIconText(ICON_PLAYER_PLAY, "Play Game") , Constants::UIBtnHeight);
+        DrawNavBtn(currentScreen,  Screens::Settings , GuiIconText(ICON_GEAR, "Settings"), Constants::UIBtnHeight * 2 + (Constants::UIBtnHeight/2));
+        DrawNavBtn(currentScreen,  Screens::Help , GuiIconText(ICON_HELP, "Help"), Constants::UIBtnHeight * 4);
+        DrawNavBtn(currentScreen,  Screens::About , GuiIconText(ICON_TEXT_POPUP, "About"), Constants::UIBtnHeight * 5 + (Constants::UIBtnHeight/2));
+        
+        // Quit game btn
+        bool quitClicked = GuiButton(
+            Rectangle {
+                this->sectionBounds.x + (Constants::screenWidth * 0.25f),
+                this->sectionBounds.y + (Constants::UIBtnHeight * 7),
+                Constants::screenWidth * 0.25,
+                Constants::UIBtnHeight
+            }, 
+            GuiIconText(ICON_EXIT, "Quit Game"));
+        if (quitClicked)
+            CloseWindow();
     }
 }

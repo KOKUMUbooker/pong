@@ -10,7 +10,7 @@ namespace UI
         private:
             Rectangle sectionBounds;
             void DrawSectionBounds();
-            void DrawBtn(Screens& currentScreen, Screens targetScreen, const char* btnTxt , float heightOffset);
+            void DrawNavBtn(Screens& currentScreen, Screens targetScreen, const char* btnTxt , float heightOffset);
             void DrawPlayGameBtn(Screens& currentScreen);
 
         public:
