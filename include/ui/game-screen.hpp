@@ -27,7 +27,7 @@ namespace UI
             void ResetGame(float gameSettingBallSpeed);
             void DrawScoreSection();
             void HandleGameOver(Screens& currentScreen, float gameSettingBallSpeed);
-            void DrawPauseMenu(Screens& currentScreen);
+            void DrawPauseMenu(Screens& currentScreen, Gameplay::Settings& gameSettings);
             void Draw(Screens& currentScreen, Gameplay::Settings& gameSettings);
     };
 }

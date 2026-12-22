@@ -43,17 +43,120 @@ namespace UI
         return gameOver;
     }
     
-    void GameScreen::DrawPauseMenu(Screens& currentScreen)
+    void GameScreen::DrawPauseMenu(Screens& currentScreen, Gameplay::Settings& gameSettings)
     {
         Rectangle pauseMenuBounds {
-            .x = Constants::screenWidth * 0.175f,
+            .x = Constants::screenWidth * 0.15f,
             .y = Constants::screenHeight * 0.1f,
             .width = Constants::screenHeight * 0.75f,
-            .height = Constants::screenWidth * 0.65f
+            .height = Constants::screenWidth * 0.55f
         };
 
-        if(GuiWindowBox(pauseMenuBounds, "PAUSE"))
+        float leftOffset { pauseMenuBounds.width * 0.175f };
+        float itemGap {48.0f};
+        float maxWidth {Constants::UIBtnWidth * 5};
+
+        if(GuiWindowBox(pauseMenuBounds, "PAUSE")) // If x is clicked reset gamePaused value
             this->gamePaused = false;
+
+        // Resume btn
+        bool resumeClicked = GuiButton(
+            Rectangle { 
+                pauseMenuBounds.x + leftOffset,
+                pauseMenuBounds.y + itemGap,
+                maxWidth,
+                Constants::UIBtnHeight
+            }, 
+            GuiIconText(ICON_PLAYER_PLAY, "RESUME"));
+        if (resumeClicked) this->gamePaused = false;
+
+        // ball speed
+        Rectangle settingsBounds {
+            pauseMenuBounds.x + leftOffset,
+            pauseMenuBounds.y + (itemGap*2) + 32,
+            maxWidth,
+            pauseMenuBounds.height * 0.45f
+        };
+        GuiGroupBox(settingsBounds, "BASIC SETTINGS");
+
+        float ballSpeed { gameSettings.getBallSpeed() };
+        GuiLabel(Rectangle {
+            settingsBounds.x + itemGap, 
+            settingsBounds.y + 24, 
+            settingsBounds.width * 0.25f,
+            16.0f 
+        }, "Ball speed");
+        DrawText(
+            TextFormat("%.0f", ballSpeed), 
+            settingsBounds.x + (settingsBounds.width - itemGap), 
+            settingsBounds.y + 24, 
+            16, DARKBLUE);
+        GuiSliderBar(Rectangle {
+            settingsBounds.x + itemGap,
+            settingsBounds.y + 48,
+            settingsBounds.width - (itemGap * 2),
+            24
+        }, "0", "1000", &ballSpeed, 0.0f, 1000.0f);
+        gameSettings.setBallSpeed(ballSpeed);
+
+        // Two player mode
+        bool twoPlayerEnabled { gameSettings.get2PlayerModeEnabled() };
+        GuiCheckBox(
+            Rectangle{ 
+                settingsBounds.x + itemGap, 
+                settingsBounds.y + (itemGap * 2), 
+                20, 
+                20 }, 
+            "Enable 2 Player Mode", 
+            &twoPlayerEnabled);
+        gameSettings.set2PlayerModeEnabled(twoPlayerEnabled);
+
+        DrawLineV({settingsBounds.x + itemGap, settingsBounds.y + (itemGap * 2.8f)}, 
+        {settingsBounds.x + (settingsBounds.width - itemGap), settingsBounds.y + (itemGap * 2.8f)},
+             GRAY);
+
+        GuiLabel(Rectangle {
+            settingsBounds.x + itemGap, 
+            settingsBounds.y + (itemGap * 3.0f),
+            settingsBounds.width / 2,
+            32}, 
+            "Player 1 Controls : ");
+
+        GuiLabel(Rectangle {
+            settingsBounds.x + (settingsBounds.width - (itemGap*2)), 
+            settingsBounds.y + (itemGap * 3.0f),
+            settingsBounds.width / 2,
+            32}, 
+            "Up, Down");
+        
+        GuiLabel(Rectangle {
+            settingsBounds.x + itemGap, 
+            settingsBounds.y + (itemGap * 3.5f),
+            settingsBounds.width / 2,
+            32}, 
+            "Player 2 Controls : ");
+
+        GuiLabel(Rectangle {
+            settingsBounds.x + (settingsBounds.width - (itemGap*2)), 
+            settingsBounds.y + (itemGap * 3.5f),
+            settingsBounds.width / 2,
+            32}, 
+            "W, S");
+
+        // Back home btn
+        bool backHomeClicked = GuiButton(
+            Rectangle {
+                pauseMenuBounds.x + leftOffset,
+                (settingsBounds.y + settingsBounds.height) + 32,
+                maxWidth,
+                Constants::UIBtnHeight
+            }, 
+            GuiIconText(ICON_HOUSE, "BACK TO HOME"));
+        if (backHomeClicked)
+        {
+            currentScreen = Screens::Home;
+            this->ResetGame(gameSettings.getBallSpeed());
+        }
     }
 
     void GameScreen::DrawScoreSection()
@@ -78,6 +181,13 @@ namespace UI
             GuiIconText(ICON_PLAYER_PAUSE, "PAUSE"));
         if (pauseClicked)
             this->gamePaused = true;
+        GuiLabel(Rectangle {
+            (Constants::GameScreenWidth * 0.45) - 24,
+            Constants::GameScreenHeight + Constants::UIBtnHeight + 8,
+            Constants::UIBtnWidth * 3,
+            Constants::UIBtnHeight
+            },  
+            GuiIconText(ICON_TEXT_POPUP, "Press ESC to pause"));
 
         DrawText("PLAYER TWO",
             0 + Constants::playerEdgeOffset, 
@@ -144,6 +254,8 @@ namespace UI
             this->gamePaused = !this->gamePaused;
         }
 
+        float gameSettingBallSpeed {gameSettings.getBallSpeed()};
+
         player1.Draw();
         player1.HandleInput(gameSettings.getPlayerSpeed(Entities::WhichPlayer::One),
              this->gamePaused);
@@ -151,14 +263,14 @@ namespace UI
         player2.HandleAI(ball.GetPos(), gameSettings.get2PlayerModeEnabled(), 
             gameSettings.getPlayerSpeed(Entities::WhichPlayer::Two), this->gamePaused);
         
-        ball.HandleMotion(player1, player2, gameSettings.getBallSpeed(), this->gamePaused);
+        ball.HandleMotion(player1, player2, gameSettingBallSpeed, this->gamePaused);
         ball.Draw();
-        this->HandleGameOver(currentScreen, gameSettings.getBallSpeed());
+        this->HandleGameOver(currentScreen, gameSettingBallSpeed);
         this->DrawScoreSection();
 
         if (this->gamePaused) // DONE LAST to ensure that it appears on top of the game
         {
-            this->DrawPauseMenu(currentScreen);
+            this->DrawPauseMenu(currentScreen, gameSettings);
         }
     }
 }

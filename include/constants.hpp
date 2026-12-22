@@ -15,7 +15,7 @@ namespace Constants {
     const float playerYStartPoint = GameScreenHeight / 3.0f;
 
     const float ballRadius = 15.0f;
-    const float ballSpeed = 400.0f;
+    const float ballSpeed = 600.0f;
     const float maxBounceAngle = 60.0f;
     const Vector2 defaultBallPos = {
         // add minus 8 to ensure ball always collides with player 2 , make player 1 always start with a handicap
