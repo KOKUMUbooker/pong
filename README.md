@@ -1,4 +1,4 @@
-# A simple pong game
+# Pong game
 Current state : 
   
 <img src="resources/cur-state.png" width='400px'>
