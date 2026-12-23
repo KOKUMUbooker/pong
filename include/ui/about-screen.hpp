@@ -1,3 +1,4 @@
+#pragma once
 #include "base-screen.hpp"
 #include "screens.hpp"
 #include "raylib.h"

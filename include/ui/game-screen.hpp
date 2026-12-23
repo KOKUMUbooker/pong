@@ -1,3 +1,4 @@
+#pragma once
 #include "ball.hpp"
 #include "base-screen.hpp"
 #include "player.hpp"

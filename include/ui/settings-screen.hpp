@@ -1,3 +1,4 @@
+#pragma once
 #include "base-screen.hpp"
 #include "game-settings.hpp"
 #include "screens.hpp"
