@@ -10,10 +10,10 @@ namespace UI
     HomeScreen::HomeScreen() 
     {
         this->sectionBounds = Rectangle {
-            .x = Constants::screenHeight * 0.15f,
-            .y = Constants::screenWidth * 0.1f,
+            .x = Constants::screenWidth * 0.125f,
+            .y = Constants::screenHeight * 0.15f,
             .width = Constants::screenWidth * 0.75f,
-            .height = Constants::screenHeight * 0.75f
+            .height = Constants::screenHeight * 0.7f
         };
     }
 
