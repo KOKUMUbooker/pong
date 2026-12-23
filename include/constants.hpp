@@ -3,10 +3,11 @@
 #include "raylib.h"
 namespace Constants {
     const int screenWidth = 800;
-    const int screenHeight = 700;
+    const int screenHeight = 720;
     // Screen dimensions for where the actual gameplay runs 
     const int GameScreenWidth = 800;
     const int GameScreenHeight = 600;
+    const int MaxGameRounds = 5;
     
     const float playerEdgeOffset = 5.0f;
     const float playerWidth = 50.0f;

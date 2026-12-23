@@ -55,10 +55,11 @@ namespace Entities
         };
     }
 
-    void Player::Reset()
+    void Player::Reset(bool isNewRound)
     {
         this->pos = GetDefaultPlayerPos();
-        this->score = 0;
+        if (!isNewRound)
+            this->score = 0;
     }
 
     bool Player::GetIsMainPlayer()

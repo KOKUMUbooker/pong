@@ -17,17 +17,24 @@ namespace UI
             // Game state
             bool gameOver {false};
             bool gamePaused {false};
+            int gameRound {1};
+            // Helps to tell whether the round was recently won otherwise will hold WhichPlayer::None
+            Entities::WhichPlayer roundWinner { Entities::WhichPlayer::None }; 
+            float roundPauseTimer = 0.0f;
+            float roundPauseDuration = 3.0f;
 
             // utils
-            bool CheckGameOver();
             void DrawScreenSeparator();
 
         public:
             GameScreen();
             void ResetGame(float gameSettingBallSpeed);
             void DrawScoreSection();
+            void HandleScoring(float gameSettingBallSpeed);
             void HandleGameOver(Screens& currentScreen, float gameSettingBallSpeed);
             void DrawPauseMenu(Screens& currentScreen, Gameplay::Settings& gameSettings);
+            void DrawRoundPauseMenu(Screens& currentScreen, float gameSettingBallSpeed);
             void Draw(Screens& currentScreen, Gameplay::Settings& gameSettings);
+            void ResetRound(float gameSettingBallSpeed);
     };
 }

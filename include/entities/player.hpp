@@ -15,7 +15,8 @@ namespace Entities
     enum WhichPlayer
     {
         One = 1,
-        Two = 2
+        Two = 2,
+        None = 3
     };
 
     struct HitPointData
@@ -37,7 +38,7 @@ namespace Entities
             Player();
             Player(bool isMainPlayer);
             void Draw();
-            void Reset();
+            void Reset(bool isNewRound);
             void HandleInput(float player1Speed, bool gamePaused);
             void HandleAI(Vector2 ballPos, bool twoPlayerModeEnabled, float player2Speed, bool gamePaused);
             void Player2HandleInput();

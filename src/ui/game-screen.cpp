@@ -6,6 +6,7 @@
 #include "raylib.h"
 #include "screens.hpp"
 #include "raygui.h"
+#include <algorithm>
 
 namespace UI 
 {
@@ -14,11 +15,25 @@ namespace UI
 
     void GameScreen::ResetGame(float gameSettingBallSpeed)
     {
-        this->player2.Reset();
+        this->player2.Reset(false);
         this->ball.Reset(gameSettingBallSpeed);
-        this->player1.Reset();
+        this->player1.Reset(false);
         this->gameOver = false;
         this->gamePaused = false;
+        this->roundWinner = Entities::WhichPlayer::None;
+        this->roundPauseTimer = 0.0f;
+        this->gameRound = 1;
+    }
+
+    void GameScreen::ResetRound(float gameSettingBallSpeed)
+    {
+        this->player2.Reset(true);
+        this->ball.Reset(gameSettingBallSpeed);
+        this->player1.Reset(true);
+        this->gameOver = false;
+        this->gamePaused = false;
+        this->roundWinner = Entities::WhichPlayer::None;
+        this->roundPauseTimer = 0.0f;
     }
 
     void GameScreen::DrawScreenSeparator()
@@ -29,20 +44,6 @@ namespace UI
         DrawLineV(gameBottomLeft, gameBotomRight, BLACK);
     }
 
-    bool GameScreen::CheckGameOver()
-    {
-        bool gameOver {false};
-        Vector2 pos {ball.GetPos()};
-        // if ( !(pos.x > player2.GetBallHitPointOnXAxis() && pos.x < player1.GetBallHitPointOnXAxis()) )
-        if (pos.x == 0 || pos.x == (Constants::GameScreenWidth - ball.GetBallRadius()))
-        {
-            gameOver = true;
-            //std::cout << "GAME OVER\n";
-        }
-
-        return gameOver;
-    }
-    
     void GameScreen::DrawPauseMenu(Screens& currentScreen, Gameplay::Settings& gameSettings)
     {
         Rectangle pauseMenuBounds {
@@ -189,6 +190,15 @@ namespace UI
             },  
             GuiIconText(ICON_TEXT_POPUP, "Press ESC to pause"));
 
+        // DrawText(const char *text, int posX, int posY, int fontSize, Color color)
+        GuiLabel(Rectangle {
+            (Constants::GameScreenWidth * 0.45) - 8,
+            Constants::GameScreenHeight + Constants::UIBtnHeight + 24,
+            Constants::UIBtnWidth * 3,
+            Constants::UIBtnHeight
+            },  
+            GuiIconText(ICON_CLOCK, TextFormat("Round %d",std::min(this->gameRound, Constants::MaxGameRounds))));
+
         DrawText("PLAYER TWO",
             0 + Constants::playerEdgeOffset, 
             Constants::GameScreenHeight + 10, 
@@ -199,14 +209,28 @@ namespace UI
             36, BLACK);
     }
 
+    void GameScreen::HandleScoring(float gameSettingBallSpeed)
+    {
+        Vector2 ballPos = this->ball.GetPos();
+        float radius = this->ball.GetBallRadius();
+
+        if (ballPos.x == 0)
+        {
+            this->player1.IncrementScore();
+            this->ball.Reset(gameSettingBallSpeed);
+            this->roundWinner = Entities::WhichPlayer::Two;
+        }
+        else if (ballPos.x == Constants::screenWidth - ball.GetBallRadius())
+        {
+            this->player2.IncrementScore();
+            this->ball.Reset(gameSettingBallSpeed);
+            this->roundWinner = Entities::WhichPlayer::One;
+        }
+    }
+
     void GameScreen::HandleGameOver(Screens& currentScreen, float gameSettingBallSpeed)
     {
-        if (gameOver != true)
-        {
-            gameOver = CheckGameOver();
-        }
-            
-        if (gameOver)
+        if (this->gameRound == Constants::MaxGameRounds + 1)
         {
             // stop the ball 
             ball.SetVelocity({0.0f, 0.0f });
@@ -247,6 +271,43 @@ namespace UI
         }
     }
 
+    void GameScreen::DrawRoundPauseMenu(Screens& currentScreen, float gameSettingBallSpeed)
+    {
+        Rectangle rec {Constants::GameScreenWidth / 4.0f,
+                    Constants::GameScreenHeight / 3.0, 
+                    Constants::GameScreenWidth / 2.0f,
+                Constants::GameScreenHeight / 3.0f};
+            
+            const char* message;
+            if (player1.GetScore() > player2.GetScore())
+                message = TextFormat("Player 1 won this round [^~^] \n Proceeding in %.0f", this->roundPauseTimer);
+            else if (player2.GetScore() > player1.GetScore())
+                message = TextFormat("Player 2 won this round [^~^] \n Proceeding in %.0f", this->roundPauseTimer);
+            else
+                message = TextFormat("It's a draw! \n Proceeding in %.0f", this->roundPauseTimer);
+
+            int btnActive {0};
+            int anyBtnPressed = GuiMessageBox(rec, 
+                TextFormat("Round %d Completed",this->gameRound), message,
+                "BACK T0 MENU;PROCEED", &btnActive);
+
+            if (btnActive == 1) // if back to menu is clicked 
+            {
+                currentScreen = UI::Screens::Home;
+                ResetGame(gameSettingBallSpeed);
+            }
+            else if (btnActive == 2) // if PROCEED is clicked
+            {
+                this->ResetRound(gameSettingBallSpeed);
+                ++this->gameRound;
+            }
+            else if (btnActive == 0 && anyBtnPressed == 1) // if x is pressed
+            {
+                this->ResetRound(gameSettingBallSpeed);
+                ++this->gameRound;
+            }
+    }
+
     void GameScreen::Draw(Screens& currentScreen, Gameplay::Settings& gameSettings)
     {
         if (IsKeyPressed(KEY_ESCAPE)) // Implement toggle behaviour
@@ -265,8 +326,27 @@ namespace UI
         
         ball.HandleMotion(player1, player2, gameSettingBallSpeed, this->gamePaused);
         ball.Draw();
-        this->HandleGameOver(currentScreen, gameSettingBallSpeed);
         this->DrawScoreSection();
+        this->HandleScoring(gameSettingBallSpeed);
+
+        // Stall the game for like 3 seconds
+        if (this->roundWinner == Entities::WhichPlayer::One || this->roundWinner == Entities::WhichPlayer::Two)
+        {
+            // stop the ball 
+            ball.SetVelocity({0.0f, 0.0f });
+            ball.SetPos({Constants::GameScreenWidth / 2.0f, Constants::GameScreenHeight / 2.0f});
+            DrawRoundPauseMenu(currentScreen, gameSettingBallSpeed);
+
+            roundPauseTimer += GetFrameTime();
+
+            if (roundPauseTimer >= roundPauseDuration ||  IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE))
+            {
+                this->ResetRound(gameSettingBallSpeed);
+                ++this->gameRound;
+            }
+        }
+
+        this->HandleGameOver(currentScreen, gameSettingBallSpeed);
 
         if (this->gamePaused) // DONE LAST to ensure that it appears on top of the game
         {
