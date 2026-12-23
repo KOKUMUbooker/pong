@@ -16,8 +16,8 @@ namespace UI
     {
         bool clicked = GuiLabelButton(
      Rectangle {
-                Constants::screenWidth * 0.0125, 
-                Constants::screenHeight * 0.0125, 
+                Constants::screenWidth * 0.025, 
+                Constants::screenHeight * 0.015, 
             Constants::UIBtnWidth + 24 , 
             Constants::UIBtnHeight 
             }, 
