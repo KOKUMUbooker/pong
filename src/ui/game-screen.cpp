@@ -97,7 +97,7 @@ namespace UI
             settingsBounds.y + 48,
             settingsBounds.width - (itemGap * 2),
             24
-        }, "0", "1000", &ballSpeed, 0.0f, 1000.0f);
+        }, "0", "1500", &ballSpeed, 0.0f, 1500.0f);
         gameSettings.setBallSpeed(ballSpeed);
 
         // Two player mode
