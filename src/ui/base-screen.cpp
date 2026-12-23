@@ -27,5 +27,9 @@ namespace UI
         if (clicked) {
             currentScreen = targetScreen;
         }
+
+        // Allow hitting BACKSPACE to navigate to home
+        if (IsKeyPressed(KEY_BACKSPACE))
+            currentScreen = Screens::Home;
     }
 }
