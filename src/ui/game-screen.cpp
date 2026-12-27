@@ -296,17 +296,10 @@ namespace UI
                     Constants::GameScreenWidth / 2.0f,
                 Constants::GameScreenHeight / 3.0f};
             
-            const char* message;
-            if (player1.GetScore() > player2.GetScore())
-                message = TextFormat("Player 1 won this round [^~^] \n Proceeding in %.0f", this->roundPauseTimer);
-            else if (player2.GetScore() > player1.GetScore())
-                message = TextFormat("Player 2 won this round [^~^] \n Proceeding in %.0f", this->roundPauseTimer);
-            else
-                message = TextFormat("It's a draw! \n Proceeding in %.0f", this->roundPauseTimer);
-
             int btnActive {0};
             int anyBtnPressed = GuiMessageBox(rec, 
-                TextFormat("Round %d Completed",this->gameRound), message,
+                TextFormat("Round %d Completed",this->gameRound), 
+                TextFormat("Proceeding in %.0f", this->roundPauseTimer),
                 "BACK T0 MENU;PROCEED", &btnActive);
 
             if (btnActive == 1) // if back to menu is clicked 
