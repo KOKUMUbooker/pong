@@ -84,21 +84,28 @@ namespace UI
             this->sectionBounds.y + (itemGap * 5.0f),
             (this->sectionBounds.width - (leftOffset*2)),
             32}, 
-            "- Press BACKSPACE to navigate back to the previous screen");
+            "- Press BACKSPACE to navigate back to the previous screen.");
 
         GuiLabel(Rectangle {
             this->sectionBounds.x + itemGap, 
             this->sectionBounds.y + (itemGap * 5.5f),
             (this->sectionBounds.width - (leftOffset*2)),
             32}, 
-            "- While in the Game screen, hit ESC to bring up pause menu");
+            "- While in the Game screen, hit ESC to bring up pause menu.");
 
         GuiLabel(Rectangle {
             this->sectionBounds.x + itemGap, 
             this->sectionBounds.y + (itemGap * 6.0f),
             (this->sectionBounds.width - (leftOffset*2)),
             32}, 
-            "- You can edit the Ball speed and even toggle 2 player mode while actively playing");
+            "- You can edit the Ball speed and even toggle 2 player mode while actively playing.");
+
+        GuiLabel(Rectangle {
+            this->sectionBounds.x + itemGap, 
+            this->sectionBounds.y + (itemGap * 6.5f),
+            (this->sectionBounds.width - (leftOffset*2)),
+            32}, 
+            "- After every round the ball speed increases by a value of 50.");
 
         bool doneClicked = GuiButton(
             Rectangle {
