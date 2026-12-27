@@ -16,6 +16,7 @@ namespace Constants {
     const float playerYStartPoint = GameScreenHeight / 3.0f;
 
     const float ballRadius = 15.0f;
+    const float maxBallSpeed = 1500.0f;
     const float ballSpeed = 650.0f;
     const float maxBounceAngle = 60.0f;
     const Vector2 defaultBallPos = {

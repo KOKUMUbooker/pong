@@ -13,10 +13,27 @@ namespace UI
     GameScreen::GameScreen() : BaseScreen(false)
     { }
 
-    void GameScreen::ResetGame(float gameSettingBallSpeed)
+    // Call this before resetting the ball state to ensure the right ball speed is used for setting the ball's velocity
+    void GameScreen::ChangeBallSpeedAfterRound(Gameplay::Settings& gameSettings, bool isGameOver)
+    {
+        if (!isGameOver)
+        {
+            gameSettings.setBallSpeed(
+            std::min(Constants::maxBallSpeed, gameSettings.getBallSpeed() + 50.0f)
+            );
+        }
+        else
+        {
+            gameSettings.setBallSpeed(this->baseBallSpeed.value);
+            this->baseBallSpeed.hasBeenSet = false;
+        }
+    }
+
+    void GameScreen::ResetGame(Gameplay::Settings& gameSettings)
     {
         this->player2.Reset(false);
-        this->ball.Reset(gameSettingBallSpeed);
+        this->ChangeBallSpeedAfterRound(gameSettings, true);
+        this->ball.Reset(gameSettings.getBallSpeed());
         this->player1.Reset(false);
         this->gameOver = false;
         this->gamePaused = false;
@@ -25,10 +42,11 @@ namespace UI
         this->gameRound = 1;
     }
 
-    void GameScreen::ResetRound(float gameSettingBallSpeed)
+    void GameScreen::ResetRound(Gameplay::Settings& gameSettings)
     {
         this->player2.Reset(true);
-        this->ball.Reset(gameSettingBallSpeed);
+        this->ChangeBallSpeedAfterRound(gameSettings, false);
+        this->ball.Reset(gameSettings.getBallSpeed());
         this->player1.Reset(true);
         this->gameOver = false;
         this->gamePaused = false;
@@ -156,7 +174,7 @@ namespace UI
         if (backHomeClicked)
         {
             currentScreen = Screens::Home;
-            this->ResetGame(gameSettings.getBallSpeed());
+            this->ResetGame(gameSettings);
         }
     }
 
@@ -228,7 +246,7 @@ namespace UI
         }
     }
 
-    void GameScreen::HandleGameOver(Screens& currentScreen, float gameSettingBallSpeed)
+    void GameScreen::HandleGameOver(Screens& currentScreen, Gameplay::Settings& gameSettings)
     {
         if (this->gameRound == Constants::MaxGameRounds + 1)
         {
@@ -256,22 +274,22 @@ namespace UI
             if (btnActive == 1) // if x or back to menu is clicked 
             {
                 currentScreen = UI::Screens::Home;
-                ResetGame(gameSettingBallSpeed);
+                ResetGame(gameSettings);
             }
             else if (btnActive == 2) // if restart is clicked
             {
-                ResetGame(gameSettingBallSpeed);
+                ResetGame(gameSettings);
             }
             else if (btnActive == 0 && anyBtnPressed == 1) // if x is pressed
             {
                 currentScreen = UI::Screens::Home;
-                ResetGame(gameSettingBallSpeed);
+                ResetGame(gameSettings);
             }
             
         }
     }
 
-    void GameScreen::DrawRoundPauseMenu(Screens& currentScreen, float gameSettingBallSpeed)
+    void GameScreen::DrawRoundPauseMenu(Screens& currentScreen, Gameplay::Settings& gameSettings)
     {
         Rectangle rec {Constants::GameScreenWidth / 4.0f,
                     Constants::GameScreenHeight / 3.0, 
@@ -294,16 +312,16 @@ namespace UI
             if (btnActive == 1) // if back to menu is clicked 
             {
                 currentScreen = UI::Screens::Home;
-                ResetGame(gameSettingBallSpeed);
+                ResetGame(gameSettings);
             }
             else if (btnActive == 2) // if PROCEED is clicked
             {
-                this->ResetRound(gameSettingBallSpeed);
+                this->ResetRound(gameSettings);
                 ++this->gameRound;
             }
             else if (btnActive == 0 && anyBtnPressed == 1) // if x is pressed
             {
-                this->ResetRound(gameSettingBallSpeed);
+                this->ResetRound(gameSettings);
                 ++this->gameRound;
             }
     }
@@ -316,6 +334,12 @@ namespace UI
         }
 
         float gameSettingBallSpeed {gameSettings.getBallSpeed()};
+
+        if (!this->baseBallSpeed.hasBeenSet)
+        {
+            this->baseBallSpeed.value = gameSettingBallSpeed;
+            this->baseBallSpeed.hasBeenSet = true;
+        }
 
         player1.Draw();
         player1.HandleInput(gameSettings.getPlayerSpeed(Entities::WhichPlayer::One),
@@ -335,18 +359,18 @@ namespace UI
             // stop the ball 
             ball.SetVelocity({0.0f, 0.0f });
             ball.SetPos({Constants::GameScreenWidth / 2.0f, Constants::GameScreenHeight / 2.0f});
-            DrawRoundPauseMenu(currentScreen, gameSettingBallSpeed);
+            DrawRoundPauseMenu(currentScreen, gameSettings);
 
             roundPauseTimer += GetFrameTime();
 
             if (roundPauseTimer >= roundPauseDuration ||  IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE))
             {
-                this->ResetRound(gameSettingBallSpeed);
+                this->ResetRound(gameSettings);
                 ++this->gameRound;
             }
         }
 
-        this->HandleGameOver(currentScreen, gameSettingBallSpeed);
+        this->HandleGameOver(currentScreen, gameSettings);
 
         if (this->gamePaused) // DONE LAST to ensure that it appears on top of the game
         {
