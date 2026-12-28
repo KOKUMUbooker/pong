@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Pong built in C++ with raylib, playable in the browser via WebAssembly.">
+  <meta name="author" content="Booker Okumu">
+  <link rel="canonical" href="https://pong.bkokumu.com/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='1' y='3' width='2' height='8' fill='%23686868'/><rect x='13' y='6' width='2' height='8' fill='%23686868'/><rect x='7' y='7' width='3' height='3' fill='%23828282'/></svg>">
+  <title>Pong</title>
+  <style>
+    :root { --court: #f5f5f5; --line: #686868; --muted: #6b6b6b; --ball: #c9c9c9; --focus: #0492c7; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+      background: var(--court); color: var(--line);
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .75rem 1.25rem;
+      /* the court's dashed net, used as the divider */
+      background: repeating-linear-gradient(90deg, var(--line) 0 14px, transparent 14px 26px) bottom / 100% 3px no-repeat;
+    }
+    h1 { margin: 0; font-size: 1.25rem; }
+    nav { display: flex; gap: 1rem; align-items: center; }
+    a { color: var(--line); }
+    button {
+      font: inherit; color: var(--line); background: var(--ball);
+      border: 2px solid #838383; padding: .2rem .8rem; cursor: pointer;
+    }
+    button:hover { color: #0b5f80; background: #c9effe; border-color: var(--focus); }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    main { flex: 1; display: grid; place-content: center; justify-items: center; gap: .75rem; padding: 1rem; }
+    /* No border or padding on the canvas: it would offset mouse clicks in raygui */
+    canvas {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100vh - 10rem);
+      width: auto !important;
+      height: auto !important;
+      background: var(--court);
+      outline: 2px solid #838383;
+    }
+    #status, footer { color: var(--muted); text-align: center; }
+    footer { padding: .75rem; font-size: .85rem; }
+    
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PONG</h1>
+    <nav>
+      <a href="https://github.com/KOKUMUbooker/pong" target="_blank" rel="noopener">GitHub</a>
+      <button type="button" id="fullscreen">Fullscreen</button>
+    </nav>
+  </header>
+  <main>
+    <div id="status" role="status">Loading…</div>
+    <canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
+  </main>
+  <footer>Built with C++ and raylib</footer>
+
+  <script>
+    const statusEl = document.getElementById('status');
+    const canvasEl = document.getElementById('canvas');
+
+    document.getElementById('fullscreen').onclick = (e) => {
+      e.currentTarget.blur(); // so Space/Enter go to the game afterwards
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen().catch(console.error);
+    };
+
+    window.addEventListener('keydown', (e) => {
+      const arrow = e.key === 'ArrowUp' || e.key === 'ArrowDown';
+      // Only block Space on the game itself, so it still presses the Fullscreen button
+      const space = e.key === ' ' && (e.target === canvasEl || e.target === document.body);
+      if (arrow || space) e.preventDefault();
+    }, { passive: false });
+
+    var Module = {
+      canvas: canvasEl,
+      print: (...args) => console.log(...args),
+      setStatus: (text) => { statusEl.textContent = text; statusEl.hidden = !text; },
+      onRuntimeInitialized: () => canvasEl.focus(),
+    };
+    window.onerror = () => {
+      statusEl.hidden = false;
+      statusEl.textContent = 'The game crashed. Open the browser console for details.';
+    };
+  </script>
+  {{{ SCRIPT }}}
+</body>
+</html>
