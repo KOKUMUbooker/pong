@@ -33,8 +33,7 @@ Once done, open the file with the .sln or .slnx file and make pong the startup p
 Compiling for the web requires the [Emscripten SDK](https://emscripten.org/docs/getting_started/downloads.html):
 
 ``` bash
-mkdir build
-cd build
-emcmake cmake .. -DPLATFORM=Web -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXECUTABLE_SUFFIX=".html"
-emmake make
+emcmake cmake -S . -B build-wasm -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build-wasm
+python -m http.server 8000 -d build-wasm
 ```
