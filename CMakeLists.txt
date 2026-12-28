@@ -28,6 +28,18 @@ file(GLOB_RECURSE MY_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/
 # The executable
 add_executable(${PROJECT_NAME} ${MY_SOURCES})
 
+# Disable showing terminal on executable launch on windows
+if(WIN32)
+    set_target_properties(${PROJECT_NAME} PROPERTIES
+        WIN32_EXECUTABLE $<CONFIG:Release>
+    )
+    if(MSVC)
+        # MSVC GUI apps expect WinMain; this keeps your normal main()
+        target_link_options(${PROJECT_NAME} PRIVATE
+            $<$<CONFIG:Release>:/ENTRY:mainCRTStartup>)
+    endif()
+endif()
+
 # Include directories
 target_include_directories(${PROJECT_NAME} PRIVATE
     ${PROJECT_SOURCE_DIR}/include
