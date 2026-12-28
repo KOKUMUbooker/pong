@@ -81,7 +81,6 @@ if(NOT EMSCRIPTEN)
             "$<TARGET_FILE_DIR:${PROJECT_NAME}>/resources"
         COMMENT "Copying resources next to the executable"
     )
-    add_dependencies(${PROJECT_NAME} copy_resources)
 else()
     # Repack index.data when an existing asset changes
     file(GLOB_RECURSE RESOURCE_FILES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/resources/*")

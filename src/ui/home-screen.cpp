@@ -20,31 +20,32 @@ namespace UI
     void HomeScreen::DrawDecorations()
     {
         Vector2 topLeftEdge { 25,25 };
-        Color paleGray {Color{130, 130, 130, 200}};
+        const Color paleGray  { 155, 155, 155, 255 }; // was 130 at alpha 200
+        const Color fadedGray { 191, 191, 191, 255 }; // was 130 at alpha 120
         // DrawCircleV(topLeftEdge, Constants::ballRadius, GRAY);
         DrawCircleGradient(topLeftEdge, Constants::ballRadius, paleGray ,GRAY);
-        DrawCircleLinesEx({topLeftEdge.x + Constants::ballRadius * 3, topLeftEdge.y }, Constants::ballRadius, 2.5f , paleGray);
-        DrawCircleLinesEx({topLeftEdge.x, topLeftEdge.y + Constants::ballRadius* 3}, Constants::ballRadius, 2.5f , paleGray);
+        DrawCircleLinesEx({topLeftEdge.x + Constants::ballRadius * 3, topLeftEdge.y }, Constants::ballRadius, 4.0f , paleGray);
+        DrawCircleLinesEx({topLeftEdge.x, topLeftEdge.y + Constants::ballRadius* 3}, Constants::ballRadius, 4.0f , paleGray);
 
         Vector2 bottomRightEdge { Constants::screenWidth - 25, Constants::screenHeight - 25 };
         // DrawCircleV(bottomRightEdge, Constants::ballRadius, GRAY);
         DrawCircleGradient(bottomRightEdge, Constants::ballRadius, paleGray, GRAY);
-        DrawCircleLinesEx({bottomRightEdge.x - Constants::ballRadius * 3, bottomRightEdge.y }, Constants::ballRadius, 2.5f , paleGray);
-        DrawCircleLinesEx({bottomRightEdge.x, bottomRightEdge.y - Constants::ballRadius* 3}, Constants::ballRadius, 2.5f , paleGray);
+        DrawCircleLinesEx({bottomRightEdge.x - Constants::ballRadius * 3, bottomRightEdge.y }, Constants::ballRadius, 4.0f , paleGray);
+        DrawCircleLinesEx({bottomRightEdge.x, bottomRightEdge.y - Constants::ballRadius* 3}, Constants::ballRadius, 4.0f , paleGray);
 
         Vector2 bottomLeftEdge { 25, Constants::screenHeight - 25};
         DrawTriangleGradient(
             { bottomLeftEdge.x, bottomLeftEdge.y - Constants::ballRadius * 4 },
             bottomLeftEdge, 
             { bottomLeftEdge.x + Constants::ballRadius * 4, bottomLeftEdge.y },
-            Color{130, 130, 130, 200}, GRAY, Color{130, 130, 130, 120});
+            paleGray, GRAY, fadedGray);
 
         Vector2 topRightEdge { Constants::screenWidth - 25, 25 };
         DrawTriangleGradient(
             topRightEdge,
             { topRightEdge.x - Constants::ballRadius * 4, topRightEdge.y}, 
             { topRightEdge.x ,topRightEdge.y + Constants::ballRadius * 4  },
-            Color{130, 130, 130, 200}, GRAY, Color{130, 130, 130, 120});
+            paleGray, GRAY, fadedGray);
     }
 
     void HomeScreen::DrawSectionBounds()
