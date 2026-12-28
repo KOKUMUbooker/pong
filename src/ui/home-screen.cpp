@@ -17,6 +17,36 @@ namespace UI
         };
     }
 
+    void HomeScreen::DrawDecorations()
+    {
+        Vector2 topLeftEdge { 25,25 };
+        Color paleGray {Color{130, 130, 130, 200}};
+        // DrawCircleV(topLeftEdge, Constants::ballRadius, GRAY);
+        DrawCircleGradient(topLeftEdge, Constants::ballRadius, paleGray ,GRAY);
+        DrawCircleLinesEx({topLeftEdge.x + Constants::ballRadius * 3, topLeftEdge.y }, Constants::ballRadius, 2.5f , paleGray);
+        DrawCircleLinesEx({topLeftEdge.x, topLeftEdge.y + Constants::ballRadius* 3}, Constants::ballRadius, 2.5f , paleGray);
+
+        Vector2 bottomRightEdge { Constants::screenWidth - 25, Constants::screenHeight - 25 };
+        // DrawCircleV(bottomRightEdge, Constants::ballRadius, GRAY);
+        DrawCircleGradient(bottomRightEdge, Constants::ballRadius, paleGray, GRAY);
+        DrawCircleLinesEx({bottomRightEdge.x - Constants::ballRadius * 3, bottomRightEdge.y }, Constants::ballRadius, 2.5f , paleGray);
+        DrawCircleLinesEx({bottomRightEdge.x, bottomRightEdge.y - Constants::ballRadius* 3}, Constants::ballRadius, 2.5f , paleGray);
+
+        Vector2 bottomLeftEdge { 25, Constants::screenHeight - 25};
+        DrawTriangleGradient(
+            { bottomLeftEdge.x, bottomLeftEdge.y - Constants::ballRadius * 4 },
+            bottomLeftEdge, 
+            { bottomLeftEdge.x + Constants::ballRadius * 4, bottomLeftEdge.y },
+            Color{130, 130, 130, 200}, GRAY, Color{130, 130, 130, 120});
+
+        Vector2 topRightEdge { Constants::screenWidth - 25, 25 };
+        DrawTriangleGradient(
+            topRightEdge,
+            { topRightEdge.x - Constants::ballRadius * 4, topRightEdge.y}, 
+            { topRightEdge.x ,topRightEdge.y + Constants::ballRadius * 4  },
+            Color{130, 130, 130, 200}, GRAY, Color{130, 130, 130, 120});
+    }
+
     void HomeScreen::DrawSectionBounds()
     {
        GuiGroupBox(this->sectionBounds, "PONG"); 
@@ -37,6 +67,7 @@ namespace UI
 
     void HomeScreen::Draw(Screens& currentScreen)
     {
+        DrawDecorations();
         DrawSectionBounds();
         DrawNavBtn(currentScreen, Screens::Game , GuiIconText(ICON_PLAYER_PLAY, "Play Game") , Constants::UIBtnHeight);
         DrawNavBtn(currentScreen,  Screens::Settings , GuiIconText(ICON_GEAR, "Settings"), Constants::UIBtnHeight * 2 + (Constants::UIBtnHeight/2));

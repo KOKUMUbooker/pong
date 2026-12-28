@@ -12,6 +12,7 @@ namespace UI
             void DrawSectionBounds();
             void DrawNavBtn(Screens& currentScreen, Screens targetScreen, const char* btnTxt , float heightOffset);
             void DrawPlayGameBtn(Screens& currentScreen);
+            void DrawDecorations();
 
         public:
             HomeScreen();
