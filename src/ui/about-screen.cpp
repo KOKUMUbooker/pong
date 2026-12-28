@@ -4,6 +4,7 @@
 #include "raylib.h"
 #include "screens.hpp"
 #include "raygui.h"
+#include "theme.hpp"
 
 namespace UI 
 {
@@ -21,7 +22,7 @@ namespace UI
     {
         DrawLineV({this->sectionBounds.x + leftOffset, this->sectionBounds.y + YOffset }, 
             {this->sectionBounds.x + (this->sectionBounds.width - leftOffset), this->sectionBounds.y + YOffset}, 
-            BLACK);  
+            Theme::dividerColor);  
     }
 
     void AboutScreen::DrawTechPills(float width ,float XOffset, float itemGap, const char* text)

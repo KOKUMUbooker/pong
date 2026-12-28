@@ -3,6 +3,7 @@
 #include "player.hpp"
 #include "raylib.h"
 #include "raymath.h"
+#include "theme.hpp"
 namespace Entities 
 {
     Ball::Ball() : ballRadius {Constants::ballRadius}
@@ -142,6 +143,6 @@ namespace Entities
 
     void Ball::Draw()
     {
-        DrawCircleV(this->GetPos(), this->ballRadius, MAROON);
+        DrawCircleV(this->GetPos(), this->ballRadius, Theme::ballColor);
     }
 }

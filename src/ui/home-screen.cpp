@@ -4,6 +4,7 @@
 #include "raylib.h"
 #include "constants.hpp"
 #include "screens.hpp"
+#include "theme.hpp"
 
 namespace UI 
 {
@@ -19,33 +20,35 @@ namespace UI
 
     void HomeScreen::DrawDecorations()
     {
-        Vector2 topLeftEdge { 25,25 };
-        const Color paleGray  { 155, 155, 155, 255 }; // was 130 at alpha 200
-        const Color fadedGray { 191, 191, 191, 255 }; // was 130 at alpha 120
-        // DrawCircleV(topLeftEdge, Constants::ballRadius, GRAY);
-        DrawCircleGradient(topLeftEdge, Constants::ballRadius, paleGray ,GRAY);
-        DrawCircleLinesEx({topLeftEdge.x + Constants::ballRadius * 3, topLeftEdge.y }, Constants::ballRadius, 4.0f , paleGray);
-        DrawCircleLinesEx({topLeftEdge.x, topLeftEdge.y + Constants::ballRadius* 3}, Constants::ballRadius, 4.0f , paleGray);
+        const float r { Constants::ballRadius };
+        const float thickness { 4.0f };
 
+        // Top left: Player Two orange
+        Vector2 topLeftEdge { 25, 25 };
+        DrawCircleGradient(topLeftEdge, r, Theme::textColor, Theme::playerTwoColor);
+        DrawCircleLinesEx({ topLeftEdge.x + r * 3, topLeftEdge.y }, r, thickness, Theme::playerTwoColor);
+        DrawCircleLinesEx({ topLeftEdge.x, topLeftEdge.y + r * 3 }, r, thickness, Theme::playerTwoColor);
+
+        // Bottom right: Player One green
         Vector2 bottomRightEdge { Constants::screenWidth - 25, Constants::screenHeight - 25 };
-        // DrawCircleV(bottomRightEdge, Constants::ballRadius, GRAY);
-        DrawCircleGradient(bottomRightEdge, Constants::ballRadius, paleGray, GRAY);
-        DrawCircleLinesEx({bottomRightEdge.x - Constants::ballRadius * 3, bottomRightEdge.y }, Constants::ballRadius, 4.0f , paleGray);
-        DrawCircleLinesEx({bottomRightEdge.x, bottomRightEdge.y - Constants::ballRadius* 3}, Constants::ballRadius, 4.0f , paleGray);
-
-        Vector2 bottomLeftEdge { 25, Constants::screenHeight - 25};
+        DrawCircleGradient(bottomRightEdge, r, Theme::textColor, Theme::playerOneColor);
+        DrawCircleLinesEx({ bottomRightEdge.x - r * 3, bottomRightEdge.y }, r, thickness, Theme::playerOneColor);
+        DrawCircleLinesEx({ bottomRightEdge.x, bottomRightEdge.y - r * 3 }, r, thickness, Theme::playerOneColor);
+        
+        // Bottom left and top right: teal triangles
+        Vector2 bottomLeftEdge { 25, Constants::screenHeight - 25 };
         DrawTriangleGradient(
-            { bottomLeftEdge.x, bottomLeftEdge.y - Constants::ballRadius * 4 },
-            bottomLeftEdge, 
-            { bottomLeftEdge.x + Constants::ballRadius * 4, bottomLeftEdge.y },
-            paleGray, GRAY, fadedGray);
+            { bottomLeftEdge.x, bottomLeftEdge.y - r * 4 },
+            bottomLeftEdge,
+            { bottomLeftEdge.x + r * 4, bottomLeftEdge.y },
+            Theme::valueColor, Theme::separatorColor, Theme::dividerColor);
 
         Vector2 topRightEdge { Constants::screenWidth - 25, 25 };
         DrawTriangleGradient(
             topRightEdge,
-            { topRightEdge.x - Constants::ballRadius * 4, topRightEdge.y}, 
-            { topRightEdge.x ,topRightEdge.y + Constants::ballRadius * 4  },
-            paleGray, GRAY, fadedGray);
+            { topRightEdge.x - r * 4, topRightEdge.y },
+            { topRightEdge.x, topRightEdge.y + r * 4 },
+            Theme::valueColor, Theme::separatorColor, Theme::dividerColor);
     }
 
     void HomeScreen::DrawSectionBounds()

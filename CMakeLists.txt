@@ -47,6 +47,7 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     ${PROJECT_SOURCE_DIR}/include/entities
     ${PROJECT_SOURCE_DIR}/include/ui
     ${PROJECT_SOURCE_DIR}/thirdparty/raygui/src
+    ${PROJECT_SOURCE_DIR}/thirdparty/raygui/styles
 )
 
 # Link dependencies

@@ -11,6 +11,7 @@
 
 #define RAYGUI_IMPLEMENTATION
 #include "raygui.h"
+#include "cyber/style_cyber.h"
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten/emscripten.h>
@@ -33,7 +34,7 @@ struct App {
     void Frame()
     {
         BeginDrawing();
-            ClearBackground(RAYWHITE);
+            ClearBackground(GetColor(GuiGetStyle(DEFAULT, BACKGROUND_COLOR)));
 
             switch (currentScreen) {
                 case UI::Screens::Home:     
@@ -64,6 +65,7 @@ int main()
     static App app;
 
     InitWindow(Constants::screenWidth, Constants::screenHeight, "Pong");
+    GuiLoadStyleCyber();
     SetExitKey(KEY_NULL); // Prevent pressing Esc from closing the window
 
 #ifdef __EMSCRIPTEN__

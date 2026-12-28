@@ -6,6 +6,7 @@
 #include "raylib.h"
 #include "screens.hpp"
 #include "raygui.h"
+#include "theme.hpp"
 #include <algorithm>
 
 namespace UI 
@@ -59,7 +60,7 @@ namespace UI
         Vector2 gameBottomLeft {0, Constants::GameScreenHeight};
         Vector2 gameBotomRight {Constants::GameScreenWidth, Constants::GameScreenHeight};
 
-        DrawLineV(gameBottomLeft, gameBotomRight, BLACK);
+        DrawLineV(gameBottomLeft, gameBotomRight, Theme::separatorColor);
     }
 
     void GameScreen::DrawPauseMenu(Screens& currentScreen, Gameplay::Settings& gameSettings)
@@ -132,7 +133,7 @@ namespace UI
 
         DrawLineV({settingsBounds.x + itemGap, settingsBounds.y + (itemGap * 2.8f)}, 
         {settingsBounds.x + (settingsBounds.width - itemGap), settingsBounds.y + (itemGap * 2.8f)},
-             GRAY);
+             Theme::dividerColor);
 
         GuiLabel(Rectangle {
             settingsBounds.x + itemGap, 
@@ -185,11 +186,11 @@ namespace UI
         DrawText("PLAYER ONE",
                 Constants::GameScreenWidth - 216, 
                 Constants::GameScreenHeight + 10, 
-                32, DARKGREEN);
+                32, Theme::playerOneColor);
         DrawText(TextFormat("%d", player1.GetScore()),
             Constants::screenWidth - 156, 
             Constants::GameScreenHeight + 40, 
-            36, DARKGREEN);
+            36, Theme::playerOneColor);
 
         bool pauseClicked = GuiButton(
             Rectangle {
@@ -220,11 +221,11 @@ namespace UI
         DrawText("PLAYER TWO",
             0 + Constants::playerEdgeOffset, 
             Constants::GameScreenHeight + 10, 
-            32, BLACK);
+            32, Theme::playerTwoColor);
         DrawText(TextFormat("%d", player2.GetScore()),
             0 + Constants::playerEdgeOffset, 
             Constants::GameScreenHeight + 40, 
-            36, BLACK);
+            36, Theme::playerTwoColor);
     }
 
     void GameScreen::HandleScoring(float gameSettingBallSpeed)
@@ -299,7 +300,7 @@ namespace UI
             int btnActive {0};
             int anyBtnPressed = GuiMessageBox(rec, 
                 TextFormat("Round %d Completed",this->gameRound), 
-                TextFormat("Proceeding in %.0f", this->roundPauseTimer),
+                TextFormat("Proceeding in %.0f", std::max(0.0f, roundPauseDuration - this->roundPauseTimer)),
                 "BACK T0 MENU;PROCEED", &btnActive);
 
             if (btnActive == 1) // if back to menu is clicked 

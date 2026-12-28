@@ -2,6 +2,7 @@
 #include "constants.hpp"
 #include "raylib.h"
 #include "raymath.h"
+#include "theme.hpp"
 
 namespace Entities 
 {
@@ -118,11 +119,11 @@ namespace Entities
         if (isMainPlayer) 
         { 
            // std::cout << TextFormat("###### player 1  x = %.1f , y %.1f, mid : %.1f  ######\n",this->pos.x, this->pos.y, GetPlayerCenterY());
-            DrawRectangleRounded(rec, 0.5f, 8, DARKGREEN);
+            DrawRectangleRounded(rec, 0.5f, 8, Theme::playerOneColor);
         }
         else 
         { 
-            DrawRectangleRounded(rec, 0.5f, 8, BLACK);
+            DrawRectangleRounded(rec, 0.5f, 8, Theme::playerTwoColor);
         }
     }
 
