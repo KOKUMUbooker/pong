@@ -74,6 +74,7 @@ namespace UI
         DrawNavBtn(currentScreen,  Screens::Help , GuiIconText(ICON_HELP, "Help"), Constants::UIBtnHeight * 4);
         DrawNavBtn(currentScreen,  Screens::About , GuiIconText(ICON_TEXT_POPUP, "About"), Constants::UIBtnHeight * 5 + (Constants::UIBtnHeight/2));
         
+        #ifndef __EMSCRIPTEN__ // Hide this button in web
         // Quit game btn
         bool quitClicked = GuiButton(
             Rectangle {
@@ -85,5 +86,6 @@ namespace UI
             GuiIconText(ICON_EXIT, "Quit Game"));
         if (quitClicked)
             CloseWindow();
+            #endif
     }
 }
