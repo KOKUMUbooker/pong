@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 
 project(pong
     VERSION 1.0.0
-    DESCRIPTION "A simple Pong game built with C++ and Raylib"
+    DESCRIPTION "Pong game"
     LANGUAGES C CXX
 )
 

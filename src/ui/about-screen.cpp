@@ -31,7 +31,7 @@ namespace UI
         Rectangle rec {this->sectionBounds.x + XOffset, 
             this->sectionBounds.y + (itemGap* 7.25f),
             width, 24};
-        DrawRectangleRoundedLines(rec, 0.5f, 8, BLACK);
+        DrawRectangleRoundedLines(rec, 0.5f, 8, Theme::dividerColor);
         GuiLabel(Rectangle {
             rec.x + (width * 0.35f),
             rec.y + 4,
@@ -106,7 +106,7 @@ namespace UI
             this->sectionBounds.y + (itemGap * 4.75f),
             (this->sectionBounds.width - (leftOffset*2)),
             32}, 
-            "A player wins a round if they hit the ball out of reach of opponent.");
+            "A player wins a round if they hit the ball out of reach of the opponent.");
 
          GuiLabel(Rectangle {
             this->sectionBounds.x + itemGap, 
