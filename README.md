@@ -1,11 +1,22 @@
 # Pong game
-Current state : 
-  
-<img src="resources/cur-state.png" width='400px'>
+
+A single and two-player arcade game inspired by the original Pong.
+Challenge a friend or AI, master your timing, and be the first to reach the winning score.
+A full game consists of 5 rounds where.
+A player wins a round if they hit the ball out of reach of the opponent.
+After completing the 5 rounds, the player with the highest points wins.
+
+## Screenshots
+
+|                                      |                                      |
+| -------------------------------------| -------------------------------------|
+| **Home screen** <br> <img src="readme-assets/home-screen.png" width="400px">      |  **Game screen** <br> <img src="readme-assets/game-screen.png" width="400px">
+| **About screen.** <br> <img src="readme-assets/about-screen.png" width="400px">      |  **Help screen.** <br> <img src="readme-assets/help-screen.png" width="400px">
+| **Pause menu.** <br> <img src="readme-assets/pause-menu.png" width="400px">     
 
 ## Usage
 
-To compile the example, use one of the following depending on your build target...
+To compile the game, use one of the following depending on your build target...
 
 ### Desktop
 Ensure you have cmake and ninja installed in your computer.
