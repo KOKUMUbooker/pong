@@ -6,6 +6,10 @@ A full game consists of 5 rounds where.
 A player wins a round if they hit the ball out of reach of the opponent.
 After completing the 5 rounds, the player with the highest points wins.
 
+## Compiled targets
+- You can get native builds in the release section for both windows and linux - https://github.com/KOKUMUbooker/pong/releases
+- The wasm target can be accessed from this site - https://pong.bkokumu.com
+
 ## Screenshots
 
 |                                      |                                      |
@@ -17,6 +21,9 @@ After completing the 5 rounds, the player with the highest points wins.
 
 ## Desktop Demo
 https://github.com/user-attachments/assets/5720af03-6bb1-4054-8a7e-ec2dfe7739bd
+
+## Wasm Demo
+https://github.com/user-attachments/assets/8cca7b19-e236-49ba-bff6-f8bf425fee7b
 
 
 ## Usage
