@@ -12,10 +12,20 @@ Ensure you have cmake and ninja installed in your computer.
 
 Run these in the project root
 
+#### For release builds
 ```bash
-cmake -S . -B build -G Ninja
-cmake --build build --config Release
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
 ```
+
+#### For debug builds
+```bash
+cmake -S . -B build-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug
+cmake --build build-debug
+```
+
+### Executable location
+`/build/pong.exe` or `/build-debug/pong.exe`
 
 #### Misc : 
 The reason for using ninja is to allow creation of `compile_commands.json` in \build that allows for better IDE support in vs code when coupled with these extensions : CMake Tools, C/C++, Cmake

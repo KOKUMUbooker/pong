@@ -1,4 +1,5 @@
 .vs/*
 build/*
 build-wasm/*
+build-debug/*
 .cache/*
