@@ -14,6 +14,11 @@ After completing the 5 rounds, the player with the highest points wins.
 | **About screen.** <br> <img src="readme-assets/about-screen.png" width="400px">      |  **Help screen.** <br> <img src="readme-assets/help-screen.png" width="400px">
 | **Pause menu.** <br> <img src="readme-assets/pause-menu.png" width="400px">     
 
+
+## Desktop Demo
+https://github.com/user-attachments/assets/5720af03-6bb1-4054-8a7e-ec2dfe7739bd
+
+
 ## Usage
 
 To compile the game, use one of the following depending on your build target...
